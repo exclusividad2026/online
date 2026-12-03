@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exclusividad 2026 | Edición de Temporada Navideña</title>
+  <title>exclusividad2026 | Edición Navideña de Temporada</title>
   <style>
     /* =====================================================================
-       EXCLUSIVIDAD 2026 - PURO HTML5 + CSS3 (SIN JS NI DEPENDENCIAS)
+       EXCLUSIVIDAD2026 - PURO HTML5 Y CSS3 (NAVEGACIÓN POR APARTADOS SIN JS)
        ===================================================================== */
     :root {
-      --fondo: #061710;
-      --superficie: #0c281c;
-      --superficie-alta: #133828;
-      --rojo: #d62436;
-      --rojo-oscuro: #961220;
-      --dorado: #f5b73b;
-      --dorado-claro: #ffe49e;
-      --blanco: #f8fafc;
-      --texto-suave: #cbd5e1;
+      --bg-base: #07130e;
+      --bg-elevado: #0d2118;
+      --bg-tarjeta: #122b20;
+      --borde-oro: rgba(235, 184, 82, 0.32);
+      --oro: #ebb852;
+      --oro-brillo: #ffe4a3;
+      --rojo: #c81e32;
+      --rojo-oscuro: #8a1120;
+      --crema: #faf7f0;
+      --gris-suave: #cbd5e1;
       --wa: #25d366;
-      --wa-oscuro: #18a54c;
-      --agotado: #64748b;
+      --wa-oscuro: #169c48;
       --radio: 18px;
     }
 
@@ -30,1364 +30,1494 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--fondo);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 10% 6%, rgba(214, 36, 54, 0.2) 0%, transparent 38%),
-        radial-gradient(circle at 90% 18%, rgba(245, 183, 59, 0.15) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(19, 56, 40, 0.5) 0%, transparent 55%);
-      color: var(--blanco);
-      line-height: 1.6;
-      overflow-x: hidden;
-      padding-bottom: 86px;
+        radial-gradient(circle at 15% 0%, rgba(200, 30, 50, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(235, 184, 82, 0.14) 0%, transparent 45%);
+      color: var(--crema);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 84px; /* Espacio para el menú tipo app en celular */
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
       body {
-        padding-bottom: 0;
+        padding-bottom: 32px;
       }
     }
 
     /* =====================================================================
-       NIEVE ANIMADA EN PURO CSS
+       NIEVE SUTIL DE NAVIDAD 2026 (PURO CSS)
        ===================================================================== */
-    .nieve {
+    .nieve-capa {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 999;
+      z-index: 50;
       overflow: hidden;
     }
 
     .copo {
       position: absolute;
-      top: -24px;
-      color: rgba(255, 255, 255, 0.72);
+      top: -20px;
+      color: rgba(255, 244, 214, 0.55);
       user-select: none;
-      animation: caer linear infinite;
+      animation: nevar linear infinite;
     }
 
-    .copo:nth-child(1) { left: 5%; font-size: 14px; animation-duration: 9.5s; animation-delay: 0s; }
-    .copo:nth-child(2) { left: 17%; font-size: 20px; animation-duration: 13s; animation-delay: 2s; }
-    .copo:nth-child(3) { left: 29%; font-size: 15px; animation-duration: 8.5s; animation-delay: 4s; }
-    .copo:nth-child(4) { left: 42%; font-size: 18px; animation-duration: 14s; animation-delay: 1s; }
-    .copo:nth-child(5) { left: 56%; font-size: 13px; animation-duration: 10.5s; animation-delay: 3s; }
-    .copo:nth-child(6) { left: 69%; font-size: 21px; animation-duration: 12s; animation-delay: 5s; }
-    .copo:nth-child(7) { left: 82%; font-size: 16px; animation-duration: 9.8s; animation-delay: 1.5s; }
-    .copo:nth-child(8) { left: 94%; font-size: 18px; animation-duration: 11.5s; animation-delay: 2.5s; }
+    .copo:nth-child(1) { left: 8%; font-size: 13px; animation-duration: 11s; }
+    .copo:nth-child(2) { left: 24%; font-size: 18px; animation-duration: 15s; animation-delay: 2s; }
+    .copo:nth-child(3) { left: 41%; font-size: 14px; animation-duration: 10s; animation-delay: 4s; }
+    .copo:nth-child(4) { left: 58%; font-size: 19px; animation-duration: 14s; animation-delay: 1s; }
+    .copo:nth-child(5) { left: 76%; font-size: 13px; animation-duration: 12s; animation-delay: 3s; }
+    .copo:nth-child(6) { left: 91%; font-size: 17px; animation-duration: 13s; animation-delay: 5s; }
 
-    @keyframes caer {
-      0% { transform: translateY(-24px) rotate(0deg); opacity: 0.9; }
-      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.15; }
+    @keyframes nevar {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.85; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.1; }
     }
 
     /* =====================================================================
-       CINTA SUPERIOR Y CABECERA EXCLUSIVIDAD 2026
+       CINTA SUPERIOR Y CABECERA ELEGANTE
        ===================================================================== */
-    .cinta-top {
+    .cinta-navidad {
       background: linear-gradient(90deg, var(--rojo-oscuro), var(--rojo), var(--rojo-oscuro));
-      color: var(--blanco);
+      border-bottom: 1px solid var(--oro);
       text-align: center;
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      border-bottom: 2px solid var(--dorado);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
 
-    .cinta-top span {
-      color: var(--dorado-claro);
+    .cinta-navidad span {
+      color: var(--oro-brillo);
     }
 
     .contenedor {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 16px;
     }
 
-    header {
+    .cabecera {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(235, 184, 82, 0.2);
       gap: 12px;
-      padding: 18px 0;
-      border-bottom: 1px solid rgba(245, 183, 59, 0.18);
     }
 
-    .marca-wrap {
+    .logo {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .marca {
-      text-decoration: none;
-      font-size: 1.45rem;
+    .logo-emblema {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+      border: 1px solid var(--oro);
+      display: grid;
+      place-items: center;
       font-weight: 900;
-      color: var(--dorado);
-      letter-spacing: 0.5px;
+      color: var(--oro-brillo);
+      font-size: 1rem;
     }
 
-    .sello-2026 {
-      background: rgba(245, 183, 59, 0.14);
-      border: 1px solid var(--dorado);
-      color: var(--dorado-claro);
+    .logo-texto strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--oro);
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .logo-texto small {
+      display: block;
       font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
+      color: var(--gris-suave);
       text-transform: uppercase;
+      letter-spacing: 1px;
     }
 
-    .nav-rapida {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .nav-rapida a {
-      color: var(--blanco);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 8px 13px;
+    .badge-temporada {
+      background: rgba(235, 184, 82, 0.12);
+      border: 1px solid var(--oro);
+      color: var(--oro-brillo);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: all 0.2s ease;
-    }
-
-    .nav-rapida a:hover {
-      border-color: var(--dorado);
-      color: var(--dorado-claro);
+      white-space: nowrap;
     }
 
     /* =====================================================================
-       HERO DE TEMPORADA (UN SOLO PRODUCTO POR CAMPAÑA)
+       MOTOR DE CAMBIO DE APARTADOS (PURO CSS SIN JAVASCRIPT)
+       Al dar clic en cada apartado, oculta los otros y muestra solo ese.
        ===================================================================== */
-    .hero-temporada {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      padding: 28px 0 46px;
-      align-items: start;
-    }
-
-    @media (min-width: 900px) {
-      .hero-temporada {
-        grid-template-columns: 1fr 1fr;
-        gap: 44px;
-        padding: 42px 0 60px;
-      }
-    }
-
-    /* GALERÍA PRINCIPAL EN PURO CSS */
-    .galeria-prod {
-      background: var(--superficie);
-      border: 1px solid rgba(245, 183, 59, 0.3);
-      border-radius: var(--radio);
-      padding: 16px;
-      position: relative;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
-    }
-
-    .insignia-lote {
-      position: absolute;
-      top: 26px;
-      left: 26px;
-      background: var(--rojo);
-      color: var(--blanco);
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--dorado);
-      z-index: 4;
-    }
-
-    .galeria-prod input[type="radio"] {
+    .app-tienda > input[type="radio"] {
       display: none;
     }
 
-    .visor {
+    /* Menú superior en PC */
+    .menu-pc {
+      display: none;
+    }
+
+    @media (min-width: 820px) {
+      .menu-pc {
+        display: flex;
+        gap: 10px;
+        padding: 16px 0 8px;
+        flex-wrap: wrap;
+      }
+
+      .menu-pc label {
+        cursor: pointer;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--bg-elevado);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--gris-suave);
+        font-size: 0.9rem;
+        font-weight: 700;
+        transition: all 0.2s ease;
+      }
+
+      .menu-pc label:hover {
+        border-color: var(--oro);
+        color: var(--crema);
+      }
+    }
+
+    /* Menú inferior fijo tipo app en celular */
+    .menu-movil {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(7, 19, 14, 0.97);
+      border-top: 1px solid var(--oro);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 100;
+      padding: 6px 4px;
+    }
+
+    @media (min-width: 820px) {
+      .menu-movil {
+        display: none;
+      }
+    }
+
+    .menu-movil label {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      color: var(--gris-suave);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .menu-movil label span {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* Estado activo de los botones del menú en PC y Celular */
+    #tab-inicio:checked ~ .contenedor .menu-pc label[for="tab-inicio"],
+    #tab-video:checked ~ .contenedor .menu-pc label[for="tab-video"],
+    #tab-referencias:checked ~ .contenedor .menu-pc label[for="tab-referencias"],
+    #tab-anteriores:checked ~ .contenedor .menu-pc label[for="tab-anteriores"],
+    #tab-soporte:checked ~ .contenedor .menu-pc label[for="tab-soporte"] {
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+      border-color: var(--oro);
+      color: var(--crema);
+      box-shadow: 0 6px 18px rgba(200, 30, 50, 0.35);
+    }
+
+    #tab-inicio:checked ~ .menu-movil label[for="tab-inicio"],
+    #tab-video:checked ~ .menu-movil label[for="tab-video"],
+    #tab-referencias:checked ~ .menu-movil label[for="tab-referencias"],
+    #tab-anteriores:checked ~ .menu-movil label[for="tab-anteriores"],
+    #tab-soporte:checked ~ .menu-movil label[for="tab-soporte"] {
+      background: rgba(200, 30, 50, 0.28);
+      color: var(--oro-brillo);
+      border: 1px solid rgba(235, 184, 82, 0.45);
+    }
+
+    /* Ocultar todos los apartados y mostrar solo el seleccionado */
+    .apartado {
+      display: none;
+      padding: 20px 0 36px;
+      animation: aparecer 0.3s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #tab-inicio:checked ~ .contenedor .apartado-inicio,
+    #tab-video:checked ~ .contenedor .apartado-video,
+    #tab-referencias:checked ~ .contenedor .apartado-referencias,
+    #tab-anteriores:checked ~ .contenedor .apartado-anteriores,
+    #tab-soporte:checked ~ .contenedor .apartado-soporte {
+      display: block;
+    }
+
+    /* =====================================================================
+       APARTADO 1: INICIO (LO MEJOR DEL PRODUCTO EN CELULAR Y PC)
+       ===================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 38px;
+        padding-top: 12px;
+      }
+    }
+
+    /* Vitrina visual del producto */
+    .vitrina {
+      background: linear-gradient(160deg, var(--bg-tarjeta), var(--bg-elevado));
+      border: 1px solid var(--borde-oro);
+      border-radius: var(--radio);
+      padding: 14px;
+      position: relative;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    }
+
+    .vitrina-tag {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      background: var(--rojo);
+      border: 1px solid var(--oro);
+      color: var(--crema);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      z-index: 3;
+      text-transform: uppercase;
+    }
+
+    .vitrina input[type="radio"] {
+      display: none;
+    }
+
+    .escenario-foto {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 3;
       border-radius: 12px;
       overflow: hidden;
     }
 
-    .slide {
+    @media (min-width: 880px) {
+      .escenario-foto {
+        aspect-ratio: 1 / 1;
+      }
+    }
+
+    .foto-item {
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       text-align: center;
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
 
-    .slide-a { background: linear-gradient(155deg, #174632, #081c14); }
-    .slide-b { background: linear-gradient(155deg, #5e131c, #1c080b); }
-    .slide-c { background: linear-gradient(155deg, #523b0d, #171105); }
+    .f-1 { background: radial-gradient(circle at center, #1d4b37, #0a1b14); }
+    .f-2 { background: radial-gradient(circle at center, #691420, #1b070a); }
+    .f-3 { background: radial-gradient(circle at center, #5c420e, #181104); }
 
-    .slide svg {
-      width: 58%;
-      max-width: 230px;
+    .foto-item svg {
+      width: 48%;
+      max-width: 210px;
       height: auto;
-      margin-bottom: 14px;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      margin-bottom: 10px;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
     }
 
-    .slide p {
-      color: var(--dorado-claro);
+    .foto-item p {
+      font-size: 0.86rem;
       font-weight: 700;
-      font-size: 0.92rem;
+      color: var(--oro-brillo);
     }
 
-    #foto-a:checked ~ .visor .slide-a,
-    #foto-b:checked ~ .visor .slide-b,
-    #foto-c:checked ~ .visor .slide-c {
+    #p-foto1:checked ~ .escenario-foto .f-1,
+    #p-foto2:checked ~ .escenario-foto .f-2,
+    #p-foto3:checked ~ .escenario-foto .f-3 {
       opacity: 1;
     }
 
-    .tabs-foto {
+    .selector-fotos {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
-    .tabs-foto label {
+    .selector-fotos label {
       cursor: pointer;
-      background: var(--superficie-alta);
-      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
-      padding: 10px 6px;
+      padding: 8px 4px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      color: var(--texto-suave);
-      opacity: 0.7;
-      transition: all 0.2s ease;
+      color: var(--gris-suave);
     }
 
-    #foto-a:checked ~ .tabs-foto label[for="foto-a"],
-    #foto-b:checked ~ .tabs-foto label[for="foto-b"],
-    #foto-c:checked ~ .tabs-foto label[for="foto-c"] {
-      border-color: var(--dorado);
-      color: var(--dorado-claro);
-      opacity: 1;
-      background: #1b4f39;
+    #p-foto1:checked ~ .selector-fotos label[for="p-foto1"],
+    #p-foto2:checked ~ .selector-fotos label[for="p-foto2"],
+    #p-foto3:checked ~ .selector-fotos label[for="p-foto3"] {
+      border-color: var(--oro);
+      background: rgba(235, 184, 82, 0.16);
+      color: var(--oro-brillo);
     }
 
-    /* DETALLES DE VENTA Y DOMICILIOS */
-    .ficha-venta {
+    /* Columna principal de compra */
+    .compra-panel {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .kicker {
-      color: var(--dorado);
-      font-size: 0.84rem;
+    .etiqueta-coleccion {
+      color: var(--oro);
+      font-size: 0.8rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    h1 {
-      font-size: clamp(1.85rem, 4vw, 2.6rem);
+    .titulo-producto {
+      font-size: clamp(1.65rem, 4.5vw, 2.45rem);
       font-weight: 900;
       line-height: 1.15;
     }
 
-    .precio-box {
-      background: var(--superficie);
-      border: 1px solid rgba(245, 183, 59, 0.35);
+    .bloque-precio {
+      background: var(--bg-elevado);
+      border: 1px solid var(--borde-oro);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .precio-actual {
-      font-size: 2.15rem;
+    .precio-ahora {
+      font-size: 2rem;
       font-weight: 900;
-      color: var(--dorado);
+      color: var(--oro);
     }
 
-    .precio-antes {
-      font-size: 1.05rem;
+    .precio-tachado {
+      font-size: 1rem;
       color: #94a3b8;
       text-decoration: line-through;
     }
 
-    .badge-temp {
+    .pill-oferta {
       margin-left: auto;
       background: var(--rojo);
-      color: var(--blanco);
-      font-size: 0.76rem;
+      color: var(--crema);
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 6px;
     }
 
-    .desc-corta {
-      color: var(--texto-suave);
-      font-size: 0.98rem;
+    .descripcion-producto {
+      color: var(--gris-suave);
+      font-size: 0.95rem;
     }
 
-    .envios-box {
+    /* Condiciones claras de domicilio */
+    .reglas-envio {
       background: rgba(255, 255, 255, 0.04);
-      border-left: 4px solid var(--dorado);
+      border-left: 4px solid var(--oro);
       border-radius: 0 12px 12px 0;
-      padding: 15px 16px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--gris-suave);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reglas-envio strong {
+      color: var(--crema);
+    }
+
+    .badge-gratis {
+      background: #166534;
+      color: #dcfce7;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Botones de compra siempre a WhatsApp */
+    .acciones-whatsapp {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .envio-linea {
-      font-size: 0.92rem;
-      color: var(--texto-suave);
-    }
-
-    .envio-linea strong {
-      color: var(--blanco);
-    }
-
-    .gratis-tag {
-      display: inline-block;
-      background: #166534;
-      color: #dcfce7;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-left: 4px;
-    }
-
-    .cta-grupo {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .btn-wa-bogota {
+    .btn-comprar-principal {
       display: block;
       text-align: center;
       text-decoration: none;
       background: linear-gradient(180deg, var(--wa), var(--wa-oscuro));
-      color: #041d0d;
+      color: #031c0c;
       font-weight: 900;
-      font-size: 1.05rem;
-      padding: 17px 22px;
+      font-size: 1.02rem;
+      padding: 16px 20px;
       border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.32);
       transition: transform 0.2s ease;
     }
 
-    .btn-wa-bogota:hover {
+    .btn-comprar-principal:hover {
       transform: translateY(-2px);
     }
 
-    .btn-wa-pais {
+    .btn-comprar-nacional {
       display: block;
       text-align: center;
       text-decoration: none;
-      background: transparent;
-      color: var(--dorado-claro);
+      background: rgba(235, 184, 82, 0.1);
+      border: 1px solid var(--oro);
+      color: var(--oro-brillo);
       font-weight: 800;
-      font-size: 0.95rem;
-      padding: 14px 20px;
+      font-size: 0.9rem;
+      padding: 13px 16px;
       border-radius: 12px;
-      border: 1px solid rgba(245, 183, 59, 0.55);
-      transition: background 0.2s ease;
     }
 
-    .btn-wa-pais:hover {
-      background: rgba(245, 183, 59, 0.12);
-    }
-
-    /* =====================================================================
-       SECCIONES GENERALES
-       ===================================================================== */
-    .seccion {
-      padding: 48px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .titulo-sec {
-      text-align: center;
-      font-size: clamp(1.65rem, 3.5vw, 2.3rem);
-      font-weight: 900;
-      color: var(--dorado);
-      margin-bottom: 10px;
-    }
-
-    .sub-sec {
-      text-align: center;
-      color: var(--texto-suave);
-      max-width: 680px;
-      margin: 0 auto 32px;
-      font-size: 0.98rem;
-    }
-
-    /* INFORMACIÓN COMPLETA DEL PRODUCTO */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    @media (min-width: 768px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .card-info {
-      background: var(--superficie);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radio);
-      padding: 22px;
-    }
-
-    .card-info h3 {
-      color: var(--dorado-claro);
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-    }
-
-    .card-info p {
-      color: var(--texto-suave);
-      font-size: 0.92rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-
-    @media (min-width: 768px) {
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .panel-spec {
-      background: var(--superficie);
-      border: 1px solid rgba(245, 183, 59, 0.22);
-      border-radius: var(--radio);
-      padding: 24px;
-    }
-
-    .panel-spec h3 {
-      color: var(--dorado);
-      font-size: 1.2rem;
-      margin-bottom: 14px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    td {
-      padding: 10px 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 0.92rem;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    td:first-child {
-      color: var(--texto-suave);
-    }
-
-    td:last-child {
-      text-align: right;
-      font-weight: 700;
-      color: var(--blanco);
-    }
-
-    .lista-incluye {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .lista-incluye li {
-      color: var(--texto-suave);
-      font-size: 0.93rem;
-      padding-left: 22px;
-      position: relative;
-    }
-
-    .lista-incluye li::before {
-      content: "✦";
-      color: var(--dorado);
-      position: absolute;
-      left: 0;
-    }
-
-    /* =====================================================================
-       REFERENCIAS DE HASTA 100 PERSONAS CON FOTO DEL PRODUCTO (PURO CSS)
-       ===================================================================== */
-    .resumen-100 {
-      background: var(--superficie);
-      border: 1px solid rgba(245, 183, 59, 0.28);
-      border-radius: var(--radio);
-      padding: 18px 20px;
-      margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .resumen-100 strong {
-      color: var(--dorado-claro);
-      font-size: 1rem;
-    }
-
-    .resumen-100 span {
-      color: var(--texto-suave);
-      font-size: 0.88rem;
-    }
-
-    .referencias-wrap input[type="radio"] {
-      display: none;
-    }
-
-    .filtros-lote {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    @media (min-width: 768px) {
-      .filtros-lote {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .filtros-lote label {
-      cursor: pointer;
-      background: var(--superficie);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--texto-suave);
-      font-size: 0.86rem;
-      font-weight: 800;
-      text-align: center;
-      padding: 11px 10px;
-      border-radius: 10px;
-      transition: all 0.2s ease;
-    }
-
-    #lote-todas:checked ~ .filtros-lote label[for="lote-todas"],
-    #lote-1:checked ~ .filtros-lote label[for="lote-1"],
-    #lote-2:checked ~ .filtros-lote label[for="lote-2"],
-    #lote-3:checked ~ .filtros-lote label[for="lote-3"] {
-      background: var(--rojo);
-      border-color: var(--dorado);
-      color: var(--blanco);
-    }
-
-    .grid-referencias {
+    /* Especificaciones completas debajo en Inicio */
+    .specs-bloque {
+      margin-top: 28px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
 
-    @media (min-width: 640px) {
-      .grid-referencias {
-        grid-template-columns: repeat(2, 1fr);
+    @media (min-width: 768px) {
+      .specs-bloque {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
-    @media (min-width: 1024px) {
-      .grid-referencias {
+    .caja-elegante {
+      background: var(--bg-elevado);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radio);
+      padding: 20px;
+    }
+
+    .caja-elegante h2, .caja-elegante h3 {
+      color: var(--oro);
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+    }
+
+    .tabla-specs {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tabla-specs td {
+      padding: 9px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.9rem;
+    }
+
+    .tabla-specs tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tabla-specs td:first-child {
+      color: var(--gris-suave);
+    }
+
+    .tabla-specs td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--crema);
+    }
+
+    .lista-puntos {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .lista-puntos li {
+      font-size: 0.9rem;
+      color: var(--gris-suave);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .lista-puntos li::before {
+      content: "✦";
+      color: var(--oro);
+      position: absolute;
+      left: 0;
+    }
+
+    /* =====================================================================
+       APARTADO 2: VIDEO DEL PRODUCTO
+       ===================================================================== */
+    .encabezado-apartado {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .encabezado-apartado h2 {
+      font-size: clamp(1.55rem, 3.8vw, 2.15rem);
+      color: var(--oro);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .encabezado-apartado p {
+      color: var(--gris-suave);
+      font-size: 0.94rem;
+    }
+
+    .marco-video {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-elevado);
+      border: 1px solid var(--borde-oro);
+      border-radius: var(--radio);
+      padding: 16px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    }
+
+    .pantalla-video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1b4a36, #07130e);
+      border: 1px solid rgba(235, 184, 82, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Si agregas tu archivo MP4 local, se verá aquí */
+    .pantalla-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .video-demo-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .boton-play-decorativo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+      border: 2px solid var(--oro);
+      display: grid;
+      place-items: center;
+      color: var(--oro-brillo);
+      font-size: 1.5rem;
+      box-shadow: 0 0 0 10px rgba(235, 184, 82, 0.14);
+    }
+
+    .video-notas {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .video-notas {
         grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    .ref-card {
-      background: var(--superficie);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .nota-v {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.85rem;
+      color: var(--gris-suave);
+    }
+
+    .nota-v strong {
+      display: block;
+      color: var(--oro-brillo);
+      margin-bottom: 3px;
+    }
+
+    /* =====================================================================
+       APARTADO 3: REFERENCIAS (+100 PERSONAS CON FOTO DEL PRODUCTO)
+       ===================================================================== */
+    .barra-100 {
+      background: linear-gradient(135deg, var(--bg-tarjeta), var(--bg-elevado));
+      border: 1px solid var(--borde-oro);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .barra-100 strong {
+      color: var(--oro-brillo);
+      font-size: 0.98rem;
+    }
+
+    .barra-100 span {
+      color: var(--gris-suave);
+      font-size: 0.85rem;
+    }
+
+    .control-100 input[type="radio"] {
+      display: none;
+    }
+
+    .filtros-100 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .filtros-100 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .filtros-100 label {
+      cursor: pointer;
+      background: var(--bg-elevado);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gris-suave);
+    }
+
+    #ref-all:checked ~ .filtros-100 label[for="ref-all"],
+    #ref-g1:checked ~ .filtros-100 label[for="ref-g1"],
+    #ref-g2:checked ~ .filtros-100 label[for="ref-g2"],
+    #ref-g3:checked ~ .filtros-100 label[for="ref-g3"] {
+      background: var(--rojo);
+      border-color: var(--oro);
+      color: var(--crema);
+    }
+
+    .grid-100 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-100 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .grid-100 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tarjeta-ref {
+      background: var(--bg-elevado);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
-    .ref-foto {
-      background: linear-gradient(135deg, var(--superficie-alta), #081a13);
-      padding: 14px;
+    .foto-cliente-prod {
+      background: linear-gradient(135deg, var(--bg-tarjeta), #08150f);
+      padding: 12px;
       display: flex;
       align-items: center;
       gap: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .ref-foto svg {
-      width: 54px;
-      height: 54px;
+    .foto-cliente-prod svg {
+      width: 52px;
+      height: 52px;
       flex-shrink: 0;
     }
 
-    .ref-foto-txt small {
+    .foto-cliente-prod small {
       display: block;
       font-size: 0.72rem;
-      color: var(--dorado);
       font-weight: 800;
+      color: var(--oro);
       text-transform: uppercase;
     }
 
-    .ref-foto-txt strong {
-      font-size: 0.88rem;
-      color: var(--blanco);
+    .foto-cliente-prod strong {
+      font-size: 0.86rem;
+      color: var(--crema);
     }
 
-    .ref-cuerpo {
-      padding: 14px 16px;
+    .texto-ref {
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       flex: 1;
     }
 
-    .ref-cabecera {
+    .fila-autor {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .fila-autor strong {
+      color: var(--oro-brillo);
+    }
+
+    .fila-autor span {
+      color: var(--oro);
+      font-size: 0.8rem;
+    }
+
+    .texto-ref p {
       font-size: 0.86rem;
+      color: var(--gris-suave);
     }
 
-    .ref-nombre {
-      font-weight: 800;
-      color: var(--dorado-claro);
-    }
-
-    .ref-estrellas {
-      color: var(--dorado);
-      font-size: 0.82rem;
-      letter-spacing: 1px;
-    }
-
-    .ref-cuerpo p {
-      font-size: 0.88rem;
-      color: var(--texto-suave);
-    }
-
-    .ref-pie {
-      font-size: 0.76rem;
-      color: #94a3b8;
+    .meta-ref {
       margin-top: auto;
       padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.75rem;
+      color: #94a3b8;
     }
 
-    /* Filtrado por lotes en puro CSS */
-    #lote-1:checked ~ .grid-referencias .ref-card:not(.r-1),
-    #lote-2:checked ~ .grid-referencias .ref-card:not(.r-2),
-    #lote-3:checked ~ .grid-referencias .ref-card:not(.r-3) {
+    #ref-g1:checked ~ .grid-100 .tarjeta-ref:not(.g1),
+    #ref-g2:checked ~ .grid-100 .tarjeta-ref:not(.g2),
+    #ref-g3:checked ~ .grid-100 .tarjeta-ref:not(.g3) {
       display: none;
     }
 
     /* =====================================================================
-       PRODUCTOS ANTERIORES VENDIDOS
+       APARTADO 4: PRODUCTOS ANTERIORES VENDIDOS
        ===================================================================== */
-    .grid-anteriores {
+    .grid-pasados {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     @media (min-width: 768px) {
-      .grid-anteriores {
+      .grid-pasados {
         grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    .card-vendido {
-      background: var(--superficie);
+    .card-pasado {
+      background: var(--bg-elevado);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radio);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
 
-    .vendido-visual {
-      background: linear-gradient(150deg, #163729, #091b13);
+    .pasado-top {
+      background: linear-gradient(150deg, #173a2b, #091711);
       padding: 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      position: relative;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .vendido-visual svg {
-      width: 76px;
-      height: 76px;
-      opacity: 0.92;
+    .pasado-top svg {
+      width: 72px;
+      height: 72px;
     }
 
-    .sello-vendido {
-      background: var(--agotado);
-      color: var(--blanco);
+    .tag-agotado {
+      background: #475569;
+      color: var(--crema);
       font-size: 0.72rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
       padding: 4px 10px;
       border-radius: 999px;
-    }
-
-    .vendido-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .vendido-body small {
-      color: var(--dorado);
-      font-weight: 700;
-      font-size: 0.78rem;
       text-transform: uppercase;
     }
 
-    .vendido-body h3 {
-      font-size: 1.08rem;
-      color: var(--blanco);
+    .pasado-info {
+      padding: 18px;
     }
 
-    .vendido-body p {
-      font-size: 0.9rem;
-      color: var(--texto-suave);
+    .pasado-info small {
+      display: block;
+      color: var(--oro);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .pasado-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .pasado-info p {
+      font-size: 0.88rem;
+      color: var(--gris-suave);
     }
 
     /* =====================================================================
-       APOYO NAVIDEÑO EN WHATSAPP
+       APARTADO 5: SOPORTE NAVIDEÑO Y REDES SOCIALES
        ===================================================================== */
-    .banner-apoyo {
-      background: linear-gradient(135deg, var(--rojo-oscuro) 0%, #590c16 55%, var(--superficie) 100%);
-      border: 2px solid var(--dorado);
-      border-radius: 22px;
-      padding: 28px 22px;
+    .grid-soporte {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      gap: 18px;
     }
 
-    @media (min-width: 850px) {
-      .banner-apoyo {
-        grid-template-columns: 1.35fr 0.65fr;
-        padding: 40px 42px;
+    @media (min-width: 820px) {
+      .grid-soporte {
+        grid-template-columns: 1.15fr 0.85fr;
       }
     }
 
-    .banner-apoyo h2 {
-      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
-      color: var(--dorado-claro);
-      margin-bottom: 10px;
-      line-height: 1.15;
-    }
-
-    .banner-apoyo p {
-      color: var(--blanco);
-      font-size: 0.98rem;
-      margin-bottom: 14px;
-    }
-
-    .chips-apoyo {
+    .card-soporte-wa {
+      background: linear-gradient(135deg, var(--rojo-oscuro) 0%, #570c16 55%, var(--bg-elevado) 100%);
+      border: 2px solid var(--oro);
+      border-radius: var(--radio);
+      padding: 24px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .chip {
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid rgba(255, 228, 158, 0.38);
-      color: var(--dorado-claro);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
+    .card-soporte-wa h3 {
+      font-size: 1.45rem;
+      color: var(--oro-brillo);
     }
 
-    .panel-chat {
-      background: rgba(6, 23, 16, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 22px;
-      text-align: center;
+    .card-soporte-wa p {
+      font-size: 0.94rem;
+      color: var(--crema);
     }
 
-    .en-linea {
-      color: #4ade80;
-      font-size: 0.84rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .btn-apoyo-wa {
+    .btn-soporte-directo {
       display: block;
+      text-align: center;
       text-decoration: none;
       background: var(--wa);
-      color: #041d0d;
+      color: #031c0c;
       font-weight: 900;
-      font-size: 0.98rem;
-      padding: 14px 18px;
+      font-size: 1rem;
+      padding: 15px 18px;
       border-radius: 12px;
-      transition: transform 0.2s ease, background 0.2s ease;
+      margin-top: 4px;
     }
 
-    .btn-apoyo-wa:hover {
-      background: #2ee673;
-      transform: scale(1.02);
+    .card-redes {
+      background: var(--bg-elevado);
+      border: 1px solid var(--borde-oro);
+      border-radius: var(--radio);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    /* =====================================================================
-       FOOTER Y BARRA FIJA MÓVIL
-       ===================================================================== */
-    footer {
-      text-align: center;
-      padding: 28px 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--texto-suave);
-      font-size: 0.86rem;
+    .card-redes h3 {
+      color: var(--oro);
+      font-size: 1.2rem;
     }
 
-    .barra-fija-movil {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: rgba(6, 23, 16, 0.96);
-      border-top: 1px solid var(--dorado);
-      padding: 10px 14px;
+    .lista-redes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .enlace-red {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      z-index: 990;
-    }
-
-    @media (min-width: 768px) {
-      .barra-fija-movil {
-        display: none;
-      }
-    }
-
-    .barra-fija-movil small {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--dorado-claro);
-    }
-
-    .barra-fija-movil strong {
-      font-size: 1.2rem;
-      color: var(--blanco);
-    }
-
-    .barra-fija-movil a {
       text-decoration: none;
-      background: var(--wa);
-      color: #041d0d;
-      font-weight: 900;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: var(--crema);
+      font-weight: 700;
       font-size: 0.9rem;
-      padding: 11px 16px;
-      border-radius: 10px;
-      white-space: nowrap;
+      transition: border-color 0.2s ease;
+    }
+
+    .enlace-red:hover {
+      border-color: var(--oro);
+    }
+
+    .enlace-red span {
+      color: var(--oro-brillo);
+      font-size: 0.8rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- Nieve en puro CSS -->
-  <div class="nieve" aria-hidden="true">
+  <!-- Nieve decorativa en puro CSS -->
+  <div class="nieve-capa" aria-hidden="true">
     <div class="copo">❄</div>
     <div class="copo">❅</div>
     <div class="copo">❆</div>
     <div class="copo">❄</div>
     <div class="copo">❅</div>
     <div class="copo">❆</div>
-    <div class="copo">❄</div>
-    <div class="copo">❅</div>
   </div>
 
   <!-- Cinta superior -->
-  <div class="cinta-top">
-    🎄 EXCLUSIVIDAD 2026 • <span>DOMICILIO GRATIS EN BOGOTÁ</span> • ENVÍO NACIONAL CON VALOR ADICIONAL VÍA WHATSAPP 🎅
+  <div class="cinta-navidad">
+    🎄 exclusividad2026 • <span>DOMICILIO GRATIS SOLO EN BOGOTÁ</span> • NIVEL NACIONAL VALOR ADICIONAL EN WHATSAPP 🎅
   </div>
 
-  <div class="contenedor">
-    <!-- Encabezado -->
-    <header>
-      <div class="marca-wrap">
-        <a href="#" class="marca">✦ EXCLUSIVIDAD 2026</a>
-        <span class="sello-2026">Temporada Navideña</span>
-      </div>
-      <nav class="nav-rapida" aria-label="Secciones de la tienda">
-        <a href="#info-producto">Producto</a>
-        <a href="#referencias-100">Referencias (100)</a>
-        <a href="#anteriores-vendidos">Anteriores</a>
-        <a href="#apoyo-navideno">🎅 WhatsApp</a>
+  <!-- Contenedor principal con selector de apartados en puro CSS -->
+  <div class="app-tienda">
+    <!-- Controladores de sección (al elegir uno, se muestra solo ese apartado) -->
+    <input type="radio" name="seccion-tienda" id="tab-inicio" checked>
+    <input type="radio" name="seccion-tienda" id="tab-video">
+    <input type="radio" name="seccion-tienda" id="tab-referencias">
+    <input type="radio" name="seccion-tienda" id="tab-anteriores">
+    <input type="radio" name="seccion-tienda" id="tab-soporte">
+
+    <div class="contenedor">
+      <!-- Cabecera -->
+      <header class="cabecera">
+        <div class="logo">
+          <div class="logo-emblema">E26</div>
+          <div class="logo-texto">
+            <strong>exclusividad2026</strong>
+            <small>Un Producto por Temporada</small>
+          </div>
+        </div>
+        <span class="badge-temporada">🎄 Navidad 2026</span>
+      </header>
+
+      <!-- Navegación entre apartados (PC) -->
+      <nav class="menu-pc" aria-label="Apartados de la tienda">
+        <label for="tab-inicio">🏠 Inicio y Compra</label>
+        <label for="tab-video">🎬 Video del Producto</label>
+        <label for="tab-referencias">⭐ Referencias (+100)</label>
+        <label for="tab-anteriores">📦 Productos Anteriores</label>
+        <label for="tab-soporte">🎅 Soporte y Redes</label>
       </nav>
-    </header>
 
-    <!-- Hero del producto único de temporada -->
-    <main class="hero-temporada">
-      <!-- Galería pura HTML + CSS -->
-      <div class="galeria-prod">
-        <span class="insignia-lote">🎁 Único Producto Temporada 2026</span>
+      <!-- ===============================================================
+           APARTADO 1: INICIO (LO MEJOR DEL PRODUCTO + PRECIO + WHATSAPP)
+           =============================================================== -->
+      <section class="apartado apartado-inicio">
+        <div class="hero-grid">
+          <!-- Vitrina visual optimizada para celular y PC -->
+          <div class="vitrina">
+            <span class="vitrina-tag">🎁 Edición Navidad 2026</span>
 
-        <input type="radio" name="foto-prod" id="foto-a" checked>
-        <input type="radio" name="foto-prod" id="foto-b">
-        <input type="radio" name="foto-prod" id="foto-c">
+            <input type="radio" name="galeria-inicio" id="p-foto1" checked>
+            <input type="radio" name="galeria-inicio" id="p-foto2">
+            <input type="radio" name="galeria-inicio" id="p-foto3">
 
-        <div class="visor">
-          <div class="slide slide-a">
-            <svg viewBox="0 0 120 120" role="img" aria-label="Estrella navideña dorada del producto">
-              <polygon points="60,8 75,42 112,46 84,70 92,107 60,88 28,107 36,70 8,46 45,42" fill="#f5b73b" stroke="#ffe49e" stroke-width="3"/>
-              <circle cx="60" cy="58" r="14" fill="#d62436"/>
-            </svg>
-            <p>Exclusividad 2026: Edición principal de temporada</p>
-          </div>
+            <div class="escenario-foto">
+              <div class="foto-item f-1">
+                <svg viewBox="0 0 120 120" role="img" aria-label="Vista principal del producto">
+                  <polygon points="60,8 75,42 112,46 84,70 92,107 60,88 28,107 36,70 8,46 45,42" fill="#ebb852" stroke="#ffe4a3" stroke-width="3"/>
+                  <circle cx="60" cy="58" r="14" fill="#c81e32"/>
+                </svg>
+                <p>Vista Principal • Exclusividad 2026</p>
+              </div>
 
-          <div class="slide slide-b">
-            <svg viewBox="0 0 120 120" role="img" aria-label="Caja de regalo de temporada">
-              <rect x="22" y="42" width="76" height="62" rx="8" fill="#d62436" stroke="#f5b73b" stroke-width="3"/>
-              <rect x="16" y="30" width="88" height="16" rx="5" fill="#f5b73b"/>
-              <rect x="54" y="30" width="12" height="74" fill="#ffe49e"/>
-            </svg>
-            <p>Presentación de regalo lista para entregar en Navidad</p>
-          </div>
+              <div class="foto-item f-2">
+                <svg viewBox="0 0 120 120" role="img" aria-label="Empaque de regalo navideño">
+                  <rect x="22" y="42" width="76" height="62" rx="8" fill="#c81e32" stroke="#ebb852" stroke-width="3"/>
+                  <rect x="16" y="30" width="88" height="16" rx="5" fill="#ebb852"/>
+                  <rect x="54" y="30" width="12" height="74" fill="#ffe4a3"/>
+                </svg>
+                <p>Empaque Navideño Listo para Obsequio</p>
+              </div>
 
-          <div class="slide slide-c">
-            <svg viewBox="0 0 120 120" role="img" aria-label="Decoración navideña en hogar">
-              <polygon points="60,14 26,56 94,56" fill="#1ea866"/>
-              <polygon points="60,36 20,82 100,82" fill="#15804d"/>
-              <circle cx="46" cy="50" r="5" fill="#f5b73b"/>
-              <circle cx="72" cy="66" r="5" fill="#d62436"/>
-              <circle cx="42" cy="74" r="5" fill="#ffe49e"/>
-              <rect x="52" y="82" width="16" height="22" fill="#78350f"/>
-            </svg>
-            <p>Ideal para novenas, reuniones y regalos especiales</p>
-          </div>
-        </div>
-
-        <div class="tabs-foto">
-          <label for="foto-a">✦ Producto</label>
-          <label for="foto-b">🎁 Empaque</label>
-          <label for="foto-c">🎄 En Uso</label>
-        </div>
-      </div>
-
-      <!-- Columna de venta y domicilios -->
-      <div class="ficha-venta">
-        <span class="kicker">🎄 Exclusividad 2026 • Un Producto por Temporada</span>
-        <h1>Edición Navideña Exclusividad 2026</h1>
-
-        <div class="precio-box">
-          <span class="precio-actual">$159.900</span>
-          <span class="precio-antes">$215.000</span>
-          <span class="badge-temp">LANZAMIENTO 2026</span>
-        </div>
-
-        <p class="desc-corta">
-          En <strong>Exclusividad 2026</strong> seleccionamos un solo producto protagonista por temporada para ofrecer foco total, calidad cuidada y entrega directa hasta que se agote el lote navideño.
-        </p>
-
-        <div class="envios-box">
-          <div class="envio-linea">
-            <strong>Bogotá:</strong> <span class="gratis-tag">Domicilio Gratis</span> — Sin costo de envío en la ciudad.
-          </div>
-          <div class="envio-linea">
-            <strong>Nivel Nacional:</strong> Tiene un <strong>valor adicional</strong> según tu ciudad o municipio; te lo indicamos al escribirnos por WhatsApp.
-          </div>
-        </div>
-
-        <!-- Cambia 573000000000 por tu número real de WhatsApp -->
-        <div class="cta-grupo">
-          <a class="btn-wa-bogota"
-             href="https://wa.me/573000000000?text=%C2%A1Hola!%20%F0%9F%8E%84%20Quiero%20comprar%20el%20producto%20de%20Exclusividad%202026%20con%20DOMICILIO%20GRATIS%20en%20Bogot%C3%A1."
-             target="_blank" rel="noopener">
-            📲 Comprar con Domicilio Gratis (Bogotá)
-          </a>
-
-          <a class="btn-wa-pais"
-             href="https://wa.me/573000000000?text=%C2%A1Hola!%20%F0%9F%8E%85%20Quiero%20comprar%20el%20producto%20de%20Exclusividad%202026%20a%20nivel%20nacional.%20Mi%20ciudad%20es:%20"
-             target="_blank" rel="noopener">
-            📦 Pedir Envío Nacional (Consultar valor en WhatsApp)
-          </a>
-        </div>
-      </div>
-    </main>
-
-    <!-- Toda la información del producto -->
-    <section class="seccion" id="info-producto">
-      <h2 class="titulo-sec">Toda la Información del Producto</h2>
-      <p class="sub-sec">
-        Conoce cómo funciona el modelo de un solo producto por temporada, sus especificaciones y qué recibes al pedir.
-      </p>
-
-      <div class="grid-3">
-        <article class="card-info">
-          <h3>✦ Un Producto por Temporada</h3>
-          <p>Cada campaña de Exclusividad 2026 se centra en una pieza elegida a detalle para garantizar disponibilidad, revisión previa y atención rápida.</p>
-        </article>
-        <article class="card-info">
-          <h3>🎁 Listo para Regalo Navideño</h3>
-          <p>Viene protegido y presentado para entregar en celebraciones de diciembre, novenas o detalles familiares sin complicaciones.</p>
-        </article>
-        <article class="card-info">
-          <h3>🚚 Bogotá Gratis / Nacional Claro</h3>
-          <p>Domicilio gratis dentro de Bogotá y cotización directa por WhatsApp del valor adicional para envíos a otras ciudades del país.</p>
-        </article>
-      </div>
-
-      <div class="grid-2">
-        <div class="panel-spec">
-          <h3>📋 Ficha Técnica del Producto</h3>
-          <table>
-            <tr>
-              <td>Colección</td>
-              <td>Exclusividad 2026 — Navidad</td>
-            </tr>
-            <tr>
-              <td>Referencia</td>
-              <td>EXC-2026-NAV</td>
-            </tr>
-            <tr>
-              <td>Materiales</td>
-              <td>Acabado resistente de temporada</td>
-            </tr>
-            <tr>
-              <td>Dimensiones</td>
-              <td>20 cm x 15 cm x 15 cm</td>
-            </tr>
-            <tr>
-              <td>Domicilio en Bogotá</td>
-              <td>Gratis ($0)</td>
-            </tr>
-            <tr>
-              <td>Envío nivel nacional</td>
-              <td>Valor adicional (se dice en WhatsApp)</td>
-            </tr>
-          </table>
-        </div>
-
-        <div class="panel-spec">
-          <h3>🎄 ¿Qué incluye tu pedido?</h3>
-          <ul class="lista-incluye">
-            <li>1 unidad del producto oficial de temporada Exclusividad 2026</li>
-            <li>Empaque protector navideño listo para obsequio</li>
-            <li>Tarjeta de dedicatoria especial de Navidad</li>
-            <li>Guía de uso y recomendaciones de cuidado</li>
-            <li>Acompañamiento directo por WhatsApp antes y después de recibir</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Referencias de hasta 100 personas con foto del producto -->
-    <section class="seccion" id="referencias-100">
-      <h2 class="titulo-sec">Referencias de Clientes (Hasta 100 Personas)</h2>
-      <p class="sub-sec">
-        Explora las referencias con foto del producto entregadas y el cupo de compradores registrados hasta la referencia #100.
-      </p>
-
-      <div class="resumen-100">
-        <div>
-          <strong>Registro de Referencias: 100 Cupos (001 al 100)</strong>
-          <span>• Todas incluyen foto del producto y ciudad de entrega</span>
-        </div>
-        <span>★ 4.9 / 5 promedio de satisfacción</span>
-      </div>
-
-      <div class="referencias-wrap">
-        <input type="radio" name="lote-ref" id="lote-todas" checked>
-        <input type="radio" name="lote-ref" id="lote-1">
-        <input type="radio" name="lote-ref" id="lote-2">
-        <input type="radio" name="lote-ref" id="lote-3">
-
-        <div class="filtros-lote">
-          <label for="lote-todas">Ver Lotes (1 al 100)</label>
-          <label for="lote-1">Lote 01 – 35</label>
-          <label for="lote-2">Lote 36 – 70</label>
-          <label for="lote-3">Lote 71 – 100</label>
-        </div>
-
-        <div class="grid-referencias">
-          <!-- Referencia 001 (Lote 1) -->
-          <article class="ref-card r-1">
-            <div class="ref-foto">
-              <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto en referencia 001">
-                <rect x="6" y="6" width="68" height="68" rx="10" fill="#16422f" stroke="#f5b73b" stroke-width="2"/>
-                <polygon points="40,14 48,31 67,33 53,46 57,65 40,55 23,65 27,46 13,33 32,31" fill="#f5b73b"/>
-              </svg>
-              <div class="ref-foto-txt">
-                <small>Foto del producto • Ref #001</small>
-                <strong>Entrega en Bogotá (Domicilio Gratis)</strong>
+              <div class="foto-item f-3">
+                <svg viewBox="0 0 120 120" role="img" aria-label="Ambiente de temporada">
+                  <polygon points="60,14 26,56 94,56" fill="#1ea866"/>
+                  <polygon points="60,36 20,82 100,82" fill="#15804d"/>
+                  <circle cx="46" cy="50" r="5" fill="#ebb852"/>
+                  <circle cx="72" cy="66" r="5" fill="#c81e32"/>
+                  <rect x="52" y="82" width="16" height="22" fill="#78350f"/>
+                </svg>
+                <p>Acabado Premium para Hogar y Novenas</p>
               </div>
             </div>
-            <div class="ref-cuerpo">
-              <div class="ref-cabecera">
-                <span class="ref-nombre">Camila R.</span>
-                <span class="ref-estrellas">★★★★★</span>
+
+            <div class="selector-fotos">
+              <label for="p-foto1">✦ Producto</label>
+              <label for="p-foto2">🎁 Empaque</label>
+              <label for="p-foto3">🎄 Detalle</label>
+            </div>
+          </div>
+
+          <!-- Información clave y botones directos a WhatsApp -->
+          <div class="compra-panel">
+            <span class="etiqueta-coleccion">🎄 Producto Único • Temporada Navideña 2026</span>
+            <h1 class="titulo-producto">Edición Especial Navidad — exclusividad2026</h1>
+
+            <div class="bloque-precio">
+              <span class="precio-ahora">$159.900</span>
+              <span class="precio-tachado">$215.000</span>
+              <span class="pill-oferta">TEMPORADA 2026</span>
+            </div>
+
+            <p class="descripcion-producto">
+              Pieza seleccionada exclusivamente para la temporada navideña 2026. Materiales de alta durabilidad, presentación festiva y atención personalizada hasta la entrega.
+            </p>
+
+            <div class="reglas-envio">
+              <div><strong>Bogotá:</strong> <span class="badge-gratis">Domicilio Gratis</span> — Sin costo de envío en toda la ciudad.</div>
+              <div><strong>Nivel Nacional:</strong> Tiene un <strong>precio adicional</strong> según tu ciudad; te lo indicamos al instante en WhatsApp.</div>
+            </div>
+
+            <!-- Cambia 573000000000 por tu número real de WhatsApp -->
+            <div class="acciones-whatsapp">
+              <a class="btn-comprar-principal"
+                 href="https://wa.me/573000000000?text=%C2%A1Hola%20exclusividad2026!%20%F0%9F%8E%84%20Quiero%20comprar%20el%20producto%20de%20Navidad%202026%20con%20DOMICILIO%20GRATIS%20en%20Bogot%C3%A1."
+                 target="_blank" rel="noopener">
+                📲 Comprar Ahora por WhatsApp (Bogotá Gratis)
+              </a>
+
+              <a class="btn-comprar-nacional"
+                 href="https://wa.me/573000000000?text=%C2%A1Hola%20exclusividad2026!%20%F0%9F%8E%85%20Quiero%20comprar%20el%20producto%20de%20Navidad%202026%20con%20env%C3%ADo%20NACIONAL.%20Mi%20ciudad%20es:%20"
+                 target="_blank" rel="noopener">
+                📦 Comprar Envío Nacional (Consultar valor en WhatsApp)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Especificaciones completas del producto -->
+        <div class="specs-bloque">
+          <div class="caja-elegante">
+            <h2>📋 Especificaciones del Producto</h2>
+            <table class="tabla-specs">
+              <tr>
+                <td>Tienda Oficial</td>
+                <td>exclusividad2026</td>
+              </tr>
+              <tr>
+                <td>Campaña</td>
+                <td>Navidad 2026 (Producto Único)</td>
+              </tr>
+              <tr>
+                <td>Materiales</td>
+                <td>Acabado de alta resistencia</td>
+              </tr>
+              <tr>
+                <td>Dimensiones</td>
+                <td>20 cm x 15 cm x 15 cm</td>
+              </tr>
+              <tr>
+                <td>Domicilio Bogotá</td>
+                <td>Gratis ($0)</td>
+              </tr>
+              <tr>
+                <td>Envío Nacional</td>
+                <td>Valor adicional vía WhatsApp</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="caja-elegante">
+            <h3>🎁 Lo que incluye tu compra</h3>
+            <ul class="lista-puntos">
+              <li>1 unidad del producto exclusivo de Navidad 2026</li>
+              <li>Empaque festivo protegido listo para regalar</li>
+              <li>Tarjeta dedicatoria de temporada navideña</li>
+              <li>Guía rápida de uso y conservación</li>
+              <li>Compra y seguimiento directo en WhatsApp</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           APARTADO 2: VIDEO DEL PRODUCTO
+           =============================================================== -->
+      <section class="apartado apartado-video">
+        <div class="encabezado-apartado">
+          <h2>🎬 Video Demostrativo del Producto</h2>
+          <p>Mira cómo luce el producto en detalle antes de hacer tu pedido por WhatsApp.</p>
+        </div>
+
+        <div class="marco-video">
+          <div class="pantalla-video">
+            <!-- Para usar tu video real, reemplaza el bloque .video-demo-visual por:
+                 <video controls poster="portada.jpg"><source src="producto-navidad.mp4" type="video/mp4"></video> -->
+            <div class="video-demo-visual">
+              <div class="boton-play-decorativo">▶</div>
+              <strong style="color: var(--oro-brillo); font-size: 1.05rem;">Demostración Oficial — exclusividad2026</strong>
+              <p style="color: var(--gris-suave); font-size: 0.88rem; max-width: 440px;">
+                Coloca aquí tu archivo <code style="color: var(--oro);">producto-navidad.mp4</code> o solicita el video en vivo por WhatsApp con un clic.
+              </p>
+              <a class="btn-comprar-principal" style="margin-top: 8px; padding: 12px 20px; font-size: 0.92rem;"
+                 href="https://wa.me/573000000000?text=%C2%A1Hola%20exclusividad2026!%20%F0%9F%8E%AC%20Quiero%20ver%20el%20video%20real%20del%20producto%20de%20Navidad%202026."
+                 target="_blank" rel="noopener">
+                📲 Pedir Video y Comprar por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="video-notas">
+            <div class="nota-v">
+              <strong>1. Acabado Real</strong>
+              Visualiza los detalles, tamaño y presentación navideña tal como llega a tu puerta.
+            </div>
+            <div class="nota-v">
+              <strong>2. Uso Inmediato</strong>
+              Fácil de utilizar desde el primer momento, ideal para sorprender en diciembre.
+            </div>
+            <div class="nota-v">
+              <strong>3. Pedido Directo</strong>
+              ¿Te gustó lo que viste? Pídelo al instante con domicilio gratis en Bogotá.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           APARTADO 3: REFERENCIAS (+100 PERSONAS CON FOTO DEL PRODUCTO)
+           =============================================================== -->
+      <section class="apartado apartado-referencias">
+        <div class="encabezado-apartado">
+          <h2>⭐ Referencias de Clientes (+100 Personas)</h2>
+          <p>Más de 100 compradores verificados comparten la foto del producto recibido en Bogotá y toda Colombia.</p>
+        </div>
+
+        <div class="barra-100">
+          <strong>Registro Verificado: +100 Referencias con Foto del Producto</strong>
+          <span>★ 4.9 / 5 Calificación promedio de temporada</span>
+        </div>
+
+        <div class="control-100">
+          <input type="radio" name="grupo-ref" id="ref-all" checked>
+          <input type="radio" name="grupo-ref" id="ref-g1">
+          <input type="radio" name="grupo-ref" id="ref-g2">
+          <input type="radio" name="grupo-ref" id="ref-g3">
+
+          <div class="filtros-100">
+            <label for="ref-all">Todas (+100)</label>
+            <label for="ref-g1">Refs #001 – #035</label>
+            <label for="ref-g2">Refs #036 – #070</label>
+            <label for="ref-g3">Refs #071 – #105</label>
+          </div>
+
+          <div class="grid-100">
+            <!-- Ref #001 -->
+            <article class="tarjeta-ref g1">
+              <div class="foto-cliente-prod">
+                <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto referencia 001">
+                  <rect x="6" y="6" width="68" height="68" rx="10" fill="#174531" stroke="#ebb852" stroke-width="2"/>
+                  <polygon points="40,14 48,31 67,33 53,46 57,65 40,55 23,65 27,46 13,33 32,31" fill="#ebb852"/>
+                </svg>
+                <div>
+                  <small>Foto del producto • Ref #001</small>
+                  <strong>Bogotá (Domicilio Gratis)</strong>
+                </div>
               </div>
-              <p>"Llegó sin costo adicional en Bogotá y tal como se ve en las fotos. El empaque navideño quedó perfecto."</p>
-              <div class="ref-pie">Referencia #001 • Bogotá D.C.</div>
+              <div class="texto-ref">
+                <div class="fila-autor"><strong>Camila R.</strong><span>★★★★★</span></div>
+                <p>"Entrega súper rápida en Bogotá y sin pagar domicilio. El empaque navideño se ve muy elegante."</p>
+                <div class="meta-ref">Referencia #001 • Bogotá D.C.</div>
+              </div>
+            </article>
+
+            <!-- Ref #019 -->
+            <article class="tarjeta-ref g1">
+              <div class="foto-cliente-prod">
+                <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto referencia 019">
+                  <rect x="6" y="6" width="68" height="68" rx="10" fill="#59121c" stroke="#ebb852" stroke-width="2"/>
+                  <rect x="20" y="28" width="40" height="34" rx="5" fill="#c81e32" stroke="#ffe4a3" stroke-width="2"/>
+                  <rect x="36" y="22" width="8" height="40" fill="#ebb852"/>
+                </svg>
+                <div>
+                  <small>Foto del producto • Ref #019</small>
+                  <strong>Envío Nacional</strong>
+                </div>
+              </div>
+              <div class="texto-ref">
+                <div class="fila-autor"><strong>Andrés M.</strong><span>★★★★★</span></div>
+                <p>"En WhatsApp me cotizaron el envío adicional a Medellín de inmediato y llegó en perfecto estado."</p>
+                <div class="meta-ref">Referencia #019 • Medellín</div>
+              </div>
+            </article>
+
+            <!-- Ref #035 -->
+            <article class="tarjeta-ref g1">
+              <div class="foto-cliente-prod">
+                <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto referencia 035">
+                  <rect x="6" y="6" width="68" height="68" rx="10" fill="#174531" stroke="#ebb852" stroke-width="2"/>
+                  <polygon points="40,16 20,44 60,44" fill="#1ea866"/>
+                  <polygon points="40,30 16,60 64,60" fill="#15804d"/>
+                  <circle cx="40" cy="24" r="5" fill="#ebb852"/>
+                </svg>
+                <div>
+                  <small>Foto del producto • Ref #035</small>
+                  <strong>Bogotá (Domicilio Gratis)</strong>
+                </div>
+              </div>
+              <div class="texto-ref">
+                <div class="fila-autor"><strong>Valentina G.</strong><span>★★★★★</span></div>
+                <p>"Me encantó la calidad del producto de temporada. Lo usamos en las novenas y todos preguntaron."</p>
+                <div class="meta-ref">Referencia #035 • Bogotá D.C.</div>
+              </div>
+            </article>
+
+            <!-- Ref #054 -->
+            <article class="tarjeta-ref g2">
+              <div class="foto-cliente-prod">
+                <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto referencia 054">
+                  <rect x="6" y="6" width="68" height="68" rx="10" fill="#4f380d" stroke="#ebb852" stroke-width="2"/>
+                  <circle cx="40" cy="40" r="20" fill="#c81e32" stroke="#ffe4a3" stroke-width="2"/>
+                  <circle cx="40" cy="40" r="8" fill="#ebb852"/>
+                </svg>
+                <div>
+                  <small>Foto del producto • Ref #054</small>
+                  <strong>Envío Nacional</strong>
+                </div>
+              </div>
+              <div class="texto-ref">
+                <div class="fila-autor"><strong>Sebastián T.</strong><span>★★★★★</span></div>
+                <p>"Excelente atención en exclusividad2026, muy claros con el envío a Cali y el producto impecable."</p>
+                <div class="meta-ref">Referencia #054 • Cali</div>
+              </div>
+            </article>
+
+            <!-- Ref #070 -->
+            <article class="tarjeta-ref g2">
+              <div class="foto-cliente-prod">
+                <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto referencia 070">
+                  <rect x="6" y="6" width="68" height="68" rx="10" fill="#174531" stroke="#ebb852" stroke-width="2"/>
+                  <polygon points="40,14 48,31 67,33 53,46 57,65 40,55 23,65 27,46 13,33 32,31" fill="#ffe4a3"/>
+                </svg>
+                <div>
+                  <small>Foto del producto • Ref #070</small>
+                  <strong>Bogotá (Domicilio Gratis)</strong>
+                </div>
+              </div>
+              <div class="texto-ref">
+                <div class="fila-autor"><strong>Laura P.</strong><span>★★★★★</span></div>
+                <p>"Pedí dos unidades para regalo de Navidad y llegaron el mismo día en Bogotá sin costo extra."</p>
+                <div class="meta-ref">Referencia #070 • Bogotá D.C.</div>
+              </div>
+            </article>
+
+            <!-- Ref #105 -->
+            <article class="tarjeta-ref g3">
+              <div class="foto-cliente-prod">
+                <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto referencia 105">
+                  <rect x="6" y="6" width="68" height="68" rx="10" fill="#59121c" stroke="#ffe4a3" stroke-width="2"/>
+                  <polygon points="40,14 48,31 67,33 53,46 57,65 40,55 23,65 27,46 13,33 32,31" fill="#ebb852"/>
+                  <circle cx="40" cy="41" r="7" fill="#c81e32"/>
+                </svg>
+                <div>
+                  <small>Foto del producto • Ref #105</small>
+                  <strong>Cliente #105 Verificado</strong>
+                </div>
+              </div>
+              <div class="texto-ref">
+                <div class="fila-autor"><strong>Daniela H.</strong><span>★★★★★</span></div>
+                <p>"Ya superaron las 100 entregas y se nota por qué: cumplimiento, buena presentación y soporte amable."</p>
+                <div class="meta-ref">Referencia #105 • Bogotá D.C.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           APARTADO 4: PRODUCTOS ANTERIORES VENDIDOS
+           =============================================================== -->
+      <section class="apartado apartado-anteriores">
+        <div class="encabezado-apartado">
+          <h2>📦 Productos Anteriores Vendidos</h2>
+          <p>En exclusividad2026 lanzamos un solo producto por temporada. Estas ediciones anteriores ya se agotaron por completo.</p>
+        </div>
+
+        <div class="grid-pasados">
+          <article class="card-pasado">
+            <div class="pasado-top">
+              <span class="tag-agotado">Vendido / Agotado</span>
+              <svg viewBox="0 0 80 80" role="img" aria-label="Producto anterior 1">
+                <circle cx="40" cy="40" r="26" fill="#214d3a" stroke="#ebb852" stroke-width="2"/>
+                <polygon points="40,20 46,33 60,35 50,45 53,59 40,52 27,59 30,45 20,35 34,33" fill="#ebb852"/>
+              </svg>
+            </div>
+            <div class="pasado-info">
+              <small>Temporada Anterior • 100% Vendido</small>
+              <h3>Edición Especial Luz Áurea</h3>
+              <p>Lote completo agotado antes del cierre de campaña con entregas en Bogotá y envíos nacionales.</p>
             </div>
           </article>
 
-          <!-- Referencia 018 (Lote 1) -->
-          <article class="ref-card r-1">
-            <div class="ref-foto">
-              <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto en referencia 018">
-                <rect x="6" y="6" width="68" height="68" rx="10" fill="#541219" stroke="#f5b73b" stroke-width="2"/>
-                <rect x="20" y="28" width="40" height="34" rx="5" fill="#d62436" stroke="#ffe49e" stroke-width="2"/>
-                <rect x="36" y="22" width="8" height="40" fill="#f5b73b"/>
+          <article class="card-pasado">
+            <div class="pasado-top">
+              <span class="tag-agotado">Vendido / Agotado</span>
+              <svg viewBox="0 0 80 80" role="img" aria-label="Producto anterior 2">
+                <rect x="18" y="24" width="44" height="38" rx="6" fill="#5e1520" stroke="#ebb852" stroke-width="2"/>
+                <line x1="40" y1="24" x2="40" y2="62" stroke="#ffe4a3" stroke-width="3"/>
+                <line x1="18" y1="40" x2="62" y2="40" stroke="#ffe4a3" stroke-width="3"/>
               </svg>
-              <div class="ref-foto-txt">
-                <small>Foto del producto • Ref #018</small>
-                <strong>Envío Nacional Confirmado</strong>
-              </div>
             </div>
-            <div class="ref-cuerpo">
-              <div class="ref-cabecera">
-                <span class="ref-nombre">Andrés M.</span>
-                <span class="ref-estrellas">★★★★★</span>
-              </div>
-              <p>"Por WhatsApp me indicaron de una el valor adicional del envío a Medellín y llegó bien protegido."</p>
-              <div class="ref-pie">Referencia #018 • Medellín</div>
+            <div class="pasado-info">
+              <small>Campaña Pasada • Lote Cerrado</small>
+              <h3>Cofre Regalo Colección Invierno</h3>
+              <p>Producto estrella de temporada pasada; todas las unidades disponibles fueron entregadas.</p>
             </div>
           </article>
 
-          <!-- Referencia 035 (Lote 1) -->
-          <article class="ref-card r-1">
-            <div class="ref-foto">
-              <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto en referencia 035">
-                <rect x="6" y="6" width="68" height="68" rx="10" fill="#16422f" stroke="#f5b73b" stroke-width="2"/>
-                <polygon points="40,16 20,44 60,44" fill="#1ea866"/>
-                <polygon points="40,30 16,60 64,60" fill="#15804d"/>
-                <circle cx="40" cy="24" r="5" fill="#f5b73b"/>
+          <article class="card-pasado">
+            <div class="pasado-top">
+              <span class="tag-agotado">Vendido / Agotado</span>
+              <svg viewBox="0 0 80 80" role="img" aria-label="Producto anterior 3">
+                <polygon points="40,16 18,46 62,46" fill="#1d6343"/>
+                <polygon points="40,32 14,64 66,64" fill="#144730"/>
+                <rect x="34" y="64" width="12" height="8" fill="#854d0e"/>
               </svg>
-              <div class="ref-foto-txt">
-                <small>Foto del producto • Ref #035</small>
-                <strong>Cierre Lote 01–35</strong>
-              </div>
             </div>
-            <div class="ref-cuerpo">
-              <div class="ref-cabecera">
-                <span class="ref-nombre">Valentina G.</span>
-                <span class="ref-estrellas">★★★★★</span>
-              </div>
-              <p>"Lo pedimos para la novena familiar y a todos les encantó. Muy buena atención en el chat."</p>
-              <div class="ref-pie">Referencia #035 • Bogotá D.C.</div>
-            </div>
-          </article>
-
-          <!-- Referencia 052 (Lote 2) -->
-          <article class="ref-card r-2">
-            <div class="ref-foto">
-              <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto en referencia 052">
-                <rect x="6" y="6" width="68" height="68" rx="10" fill="#4d370c" stroke="#f5b73b" stroke-width="2"/>
-                <circle cx="40" cy="40" r="20" fill="#d62436" stroke="#ffe49e" stroke-width="2"/>
-                <circle cx="40" cy="40" r="8" fill="#f5b73b"/>
-              </svg>
-              <div class="ref-foto-txt">
-                <small>Foto del producto • Ref #052</small>
-                <strong>Entrega en Bogotá (Domicilio Gratis)</strong>
-              </div>
-            </div>
-            <div class="ref-cuerpo">
-              <div class="ref-cabecera">
-                <span class="ref-nombre">Sebastián T.</span>
-                <span class="ref-estrellas">★★★★★</span>
-              </div>
-              <p>"Rápido y sin líos. Aproveché el domicilio gratis en Bogotá y ya quedó listo para regalar."</p>
-              <div class="ref-pie">Referencia #052 • Bogotá D.C.</div>
-            </div>
-          </article>
-
-          <!-- Referencia 070 (Lote 2) -->
-          <article class="ref-card r-2">
-            <div class="ref-foto">
-              <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto en referencia 070">
-                <rect x="6" y="6" width="68" height="68" rx="10" fill="#16422f" stroke="#f5b73b" stroke-width="2"/>
-                <polygon points="40,14 48,31 67,33 53,46 57,65 40,55 23,65 27,46 13,33 32,31" fill="#ffe49e"/>
-              </svg>
-              <div class="ref-foto-txt">
-                <small>Foto del producto • Ref #070</small>
-                <strong>Cierre Lote 36–70</strong>
-              </div>
-            </div>
-            <div class="ref-cuerpo">
-              <div class="ref-cabecera">
-                <span class="ref-nombre">Laura P.</span>
-                <span class="ref-estrellas">★★★★★</span>
-              </div>
-              <p>"Me gustó que manejan un solo producto de temporada, se nota que cuidan los detalles de entrega."</p>
-              <div class="ref-pie">Referencia #070 • Cali</div>
-            </div>
-          </article>
-
-          <!-- Referencia 100 (Lote 3) -->
-          <article class="ref-card r-3">
-            <div class="ref-foto">
-              <svg viewBox="0 0 80 80" role="img" aria-label="Foto del producto en referencia 100">
-                <rect x="6" y="6" width="68" height="68" rx="10" fill="#541219" stroke="#ffe49e" stroke-width="2"/>
-                <polygon points="40,14 48,31 67,33 53,46 57,65 40,55 23,65 27,46 13,33 32,31" fill="#f5b73b"/>
-                <circle cx="40" cy="41" r="7" fill="#d62436"/>
-              </svg>
-              <div class="ref-foto-txt">
-                <small>Foto del producto • Ref #100</small>
-                <strong>Cupo #100 Registrado</strong>
-              </div>
-            </div>
-            <div class="ref-cuerpo">
-              <div class="ref-cabecera">
-                <span class="ref-nombre">Daniela H.</span>
-                <span class="ref-estrellas">★★★★★</span>
-              </div>
-              <p>"Excelente presentación de Navidad y apoyo directo por WhatsApp para resolver mis dudas."</p>
-              <div class="ref-pie">Referencia #100 • Bogotá D.C.</div>
+            <div class="pasado-info">
+              <small>Edición Limitada • Agotado</small>
+              <h3>Set Decorativo Noche Estrellada</h3>
+              <p>Agotado tras completar cupo de pedidos de temporada; ya no cuenta con inventario activo.</p>
             </div>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Sección de productos anteriores vendidos -->
-    <section class="seccion" id="anteriores-vendidos">
-      <h2 class="titulo-sec">Productos Anteriores Vendidos</h2>
-      <p class="sub-sec">
-        Historial de lanzamientos pasados que ya completaron su ciclo y se agotaron en su respectiva temporada.
-      </p>
-
-      <div class="grid-anteriores">
-        <article class="card-vendido">
-          <div class="vendido-visual">
-            <span class="sello-vendido">Vendido / Agotado</span>
-            <svg viewBox="0 0 80 80" role="img" aria-label="Producto anterior 1 vendido">
-              <circle cx="40" cy="40" r="26" fill="#234e3b" stroke="#f5b73b" stroke-width="2"/>
-              <polygon points="40,20 46,33 60,35 50,45 53,59 40,52 27,59 30,45 20,35 34,33" fill="#f5b73b"/>
-            </svg>
-          </div>
-          <div class="vendido-body">
-            <small>Campaña Anterior • 100% Vendido</small>
-            <h3>Edición Especial Luz Dorada</h3>
-            <p>Lote completo agotado antes del cierre de temporada con entregas en Bogotá y envíos a todo el país.</p>
-          </div>
-        </article>
-
-        <article class="card-vendido">
-          <div class="vendido-visual">
-            <span class="sello-vendido">Vendido / Agotado</span>
-            <svg viewBox="0 0 80 80" role="img" aria-label="Producto anterior 2 vendido">
-              <rect x="18" y="24" width="44" height="38" rx="6" fill="#5c1720" stroke="#f5b73b" stroke-width="2"/>
-              <line x1="40" y1="24" x2="40" y2="62" stroke="#ffe49e" stroke-width="3"/>
-              <line x1="18" y1="40" x2="62" y2="40" stroke="#ffe49e" stroke-width="3"/>
-            </svg>
-          </div>
-          <div class="vendido-body">
-            <small>Edición Limitada • Lote Cerrado</small>
-            <h3>Caja Festiva Colección Invierno</h3>
-            <p>Producto de temporada anterior muy solicitado para obsequios; existencias finales agotadas.</p>
-          </div>
-        </article>
-
-        <article class="card-vendido">
-          <div class="vendido-visual">
-            <span class="sello-vendido">Vendido / Agotado</span>
-            <svg viewBox="0 0 80 80" role="img" aria-label="Producto anterior 3 vendido">
-              <polygon points="40,16 18,46 62,46" fill="#1d6343"/>
-              <polygon points="40,32 14,64 66,64" fill="#144730"/>
-              <rect x="34" y="64" width="12" height="8" fill="#854d0e"/>
-            </svg>
-          </div>
-          <div class="vendido-body">
-            <small>Temporada Pasada • Agotado</small>
-            <h3>Set Decorativo Noche de Paz</h3>
-            <p>Campaña cerrada tras cubrir todas las unidades disponibles; ya no se encuentra en inventario activo.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Sección de apoyo navideño en WhatsApp -->
-    <section class="seccion" id="apoyo-navideno">
-      <div class="banner-apoyo">
-        <div>
-          <h2>🎅 Apoyo Navideño Exclusividad 2026 por WhatsApp</h2>
-          <p>
-            Escríbenos directamente si quieres confirmar el valor adicional del envío nacional a tu ciudad, validar tu domicilio gratis en Bogotá o resolver cualquier duda sobre el producto de temporada.
-          </p>
-          <div class="chips-apoyo">
-            <span class="chip">🚚 Bogotá: Domicilio gratis</span>
-            <span class="chip">📦 Nacional: Valor adicional por chat</span>
-            <span class="chip">🎁 Info del producto 2026</span>
-            <span class="chip">💬 Atención navideña directa</span>
-          </div>
+      <!-- ===============================================================
+           APARTADO 5: SOPORTE NAVIDEÑO Y REDES SOCIALES
+           =============================================================== -->
+      <section class="apartado apartado-soporte">
+        <div class="encabezado-apartado">
+          <h2>🎅 Soporte Navideño y Redes Sociales</h2>
+          <p>Escríbenos directamente por WhatsApp para comprar, cotizar tu envío nacional o seguir las novedades de exclusividad2026.</p>
         </div>
 
-        <div class="panel-chat">
-          <div class="en-linea">● Apoyo Navideño en Línea</div>
-          <a class="btn-apoyo-wa"
-             href="https://wa.me/573000000000?text=%C2%A1Hola!%20%F0%9F%8E%84%20Necesito%20apoyo%20navide%C3%B1o%20de%20Exclusividad%202026%20por%20WhatsApp."
-             target="_blank" rel="noopener">
-            💬 Hablar por WhatsApp
-          </a>
+        <div class="grid-soporte">
+          <div class="card-soporte-wa">
+            <h3>🎄 Atención Directa por WhatsApp</h3>
+            <p>
+              ¿Necesitas ayuda con tu pedido de Navidad 2026? Te confirmamos cobertura de <strong>domicilio gratis en Bogotá</strong>, te damos el <strong>valor adicional del envío nacional</strong> a tu municipio y cerramos tu compra al instante.
+            </p>
+            <a class="btn-soporte-directo"
+               href="https://wa.me/573000000000?text=%C2%A1Hola%20exclusividad2026!%20%F0%9F%8E%84%20Necesito%20soporte%20navide%C3%B1o%20para%20comprar%20el%20producto%20de%20temporada."
+               target="_blank" rel="noopener">
+              💬 Abrir Chat Navideño en WhatsApp
+            </a>
+          </div>
+
+          <div class="card-redes">
+            <h3>✦ Redes Oficiales exclusividad2026</h3>
+            <div class="lista-redes">
+              <a class="enlace-red" href="https://wa.me/573000000000" target="_blank" rel="noopener">
+                <div>📲 WhatsApp Oficial</div>
+                <span>Compras y Soporte →</span>
+              </a>
+              <a class="enlace-red" href="https://instagram.com" target="_blank" rel="noopener">
+                <div>📸 Instagram @exclusividad2026</div>
+                <span>Fotos y Reels →</span>
+              </a>
+              <a class="enlace-red" href="https://tiktok.com" target="_blank" rel="noopener">
+                <div>🎵 TikTok @exclusividad2026</div>
+                <span>Videos del Producto →</span>
+              </a>
+              <a class="enlace-red" href="https://facebook.com" target="_blank" rel="noopener">
+                <div>📘 Facebook exclusividad2026</div>
+                <span>Comunidad →</span>
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <p>✦ Exclusividad 2026 • Un Producto por Temporada • Domicilio Gratis en Bogotá • Envíos Nacionales Vía WhatsApp 🎄</p>
-  </footer>
-
-  <!-- Barra fija inferior en celular -->
-  <div class="barra-fija-movil">
-    <div>
-      <small>Bogotá: Domicilio Gratis</small>
-      <strong>$159.900</strong>
+      </section>
     </div>
-    <a href="https://wa.me/573000000000?text=%C2%A1Hola!%20%F0%9F%8E%84%20Quiero%20pedir%20el%20producto%20de%20Exclusividad%202026."
-       target="_blank" rel="noopener">
-      📲 Comprar
-    </a>
+
+    <!-- Barra de navegación inferior tipo app para celular -->
+    <nav class="menu-movil" aria-label="Navegación móvil por apartados">
+      <label for="tab-inicio"><span>🏠</span>Inicio</label>
+      <label for="tab-video"><span>🎬</span>Video</label>
+      <label for="tab-referencias"><span>⭐</span>Refs +100</label>
+      <label for="tab-anteriores"><span>📦</span>Anteriores</label>
+      <label for="tab-soporte"><span>🎅</span>Soporte</label>
+    </nav>
   </div>
 
 </body>
