@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/6819/6819236.png">
+  <title>Reseñas de Clientes — Élvora</title>
+  <style>
+    :root {
+      --blanco: #ffffff;
+      --marfil: #faf8f5;
+      --arena: #f3efe8;
+      --tinta: #1c1917;
+      --gris: #57534e;
+      --borde: #e5dfd5;
+      --vino: #991b2b;
+      --dorado: #c28e27;
+      --dorado-suave: #f7eed9;
+      --radio: 14px;
+      --sombra-hd: 0 12px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--marfil);
+      color: var(--tinta);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: var(--blanco);
+      border-bottom: 1px solid var(--borde);
+      padding: 18px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .marca {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marca strong {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--tinta);
+    }
+
+    .nav-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-nav {
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid var(--borde);
+      color: var(--tinta);
+      background: var(--marfil);
+    }
+
+    .btn-nav:hover, .btn-nav.activo {
+      border-color: var(--vino);
+      background: var(--dorado-suave);
+      color: var(--vino);
+    }
+
+    .seccion-resenas {
+      padding: 48px 0 72px;
+    }
+
+    .titulo-seccion {
+      font-family: Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 8px;
+    }
+
+    .sub-seccion {
+      color: var(--gris);
+      margin-bottom: 30px;
+    }
+
+    .grid-resenas {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-resenas { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 980px) {
+      .grid-resenas { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card-resena {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra-hd);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .foto-resena {
+      height: 170px;
+      background: var(--arena);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .foto-resena img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cuerpo-resena {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .estrellas {
+      color: var(--dorado);
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+    }
+
+    .autor-resena {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .cuerpo-resena p {
+      font-size: 0.86rem;
+      color: var(--gris);
+    }
+
+    .ciudad-resena {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--borde);
+      font-size: 0.76rem;
+      color: var(--gris);
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--blanco);
+      border-top: 1px solid var(--borde);
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--gris);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor header-inner">
+      <a href="index.html" class="marca">
+        <svg style="width:46px; height:46px;" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="14" width="52" height="44" rx="10" fill="#991b2b" stroke="#c28e27" stroke-width="2.5"/>
+          <text x="32" y="43" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-weight="700" font-size="22">É</text>
+          <path d="M36 16 C40 4, 52 2, 59 9 L54 17 Z" fill="#991b2b" stroke="#c28e27" stroke-width="1.5"/>
+          <circle cx="60" cy="10" r="3" fill="#ffffff"/>
+        </svg>
+        <strong>Élvora</strong>
+      </a>
+
+      <nav class="nav-botones">
+        <a href="index.html" class="btn-nav">← Volver al producto</a>
+        <a href="video.html" class="btn-nav">Ver video</a>
+        <a href="resenas.html" class="btn-nav activo">Reseñas (10)</a>
+        <a href="propietario.html" class="btn-nav">Propietario</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor seccion-resenas">
+    <h1 class="titulo-seccion">Reseñas de Clientes</h1>
+    <p class="sub-seccion">Experiencias verificadas con fotografía del producto y calificación entre 4 y 5 estrellas.</p>
+
+    <div class="grid-resenas">
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://rewimg.kwcdn.com/review-image/21ae960de4/8505ac94-cbb7-42f1-8c26-d946cd950073.jpeg?imageMogr2/auto-orient%7CimageView2/2/w/236/q/70/format/avif" alt="Producto recibido por Camila Restrepo"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★★</div>
+          <div class="autor-resena">Camila Restrepo</div>
+          <p>"Aplicaron el 20% de descuento y el domicilio en Bogotá fue gratis y puntual."</p>
+          <div class="ciudad-resena">Bogotá D.C.</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://rewimg.kwcdn.com/review-image/212a0cb488/30fc52c0-8523-481d-bb7a-ca3665919282.jpeg?imageMogr2/auto-orient%7CimageView2/2/w/236/q/70/format/avif" alt="Producto recibido por Andrés Felipe Mora"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★★</div>
+          <div class="autor-resena">Andrés Felipe Mora</div>
+          <p>"Excelente presentación, listo para entregar como regalo."</p>
+          <div class="ciudad-resena">Bogotá D.C.</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://img.kwcdn.com/product/fancy/7f668da1-1255-49dc-b382-34e990342977.jpg?imageView2/2/w/800/q/70/format/avif" alt="Producto recibido por Valentina Gómez"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★☆</div>
+          <div class="autor-resena">Valentina Gómez</div>
+          <p>"Muy buena calidad de acabados. El envío a Medellín llegó bien embalado."</p>
+          <div class="ciudad-resena">Medellín</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY3SwAn-RAPLmFpC1zRs8f8FQzHTRiUZhUO2KWWvK-Ug&s=10" alt="Producto recibido por Sebastián Torres"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★★</div>
+          <div class="autor-resena">Sebastián Torres</div>
+          <p>"Atención directa y clara por WhatsApp desde el primer mensaje."</p>
+          <div class="ciudad-resena">Bogotá D.C.</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj8nrERkPE4O6UNesUSKkphk-aXtv9cgXF9MZ1okW7uA&s=10" alt="Producto recibido por Laura Patricia Díaz"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★★</div>
+          <div class="autor-resena">Laura Patricia Díaz</div>
+          <p>"Superó mis expectativas, los tonos dorados y rojos lucen muy sobrios."</p>
+          <div class="ciudad-resena">Cali</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVsnfNWr7-BCpGh1w9HQLPPXL6wr3HeUeopiOMqbG_7Q&s" alt="Producto recibido por Carlos Eduardo Ruiz"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★☆</div>
+          <div class="autor-resena">Carlos Eduardo Ruiz</div>
+          <p>"Buen precio con el 20% de promoción y entrega sin contratiempos."</p>
+          <div class="ciudad-resena">Bogotá D.C.</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://www.foldabox.co.uk/cdn/shop/collections/Gold-Gift-Boxes.jpg?v=1784985398" alt="Producto recibido por Daniela Herrera"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★★</div>
+          <div class="autor-resena">Daniela Herrera</div>
+          <p>"Pedí dos unidades para obsequio familiar y llegaron impecables."</p>
+          <div class="ciudad-resena">Bogotá D.C.</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7jyKrx1gc9nCc9XlUTBziE0Pg3k_YmU8wSr3p8KLU8A&s=10" alt="Producto recibido por Mateo Castillo"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★★</div>
+          <div class="autor-resena">Mateo Castillo</div>
+          <p>"Cumplieron con el envío nacional y me confirmaron el valor antes de pagar."</p>
+          <div class="ciudad-resena">Barranquilla</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://imagenes.catholic.net/imagenes_db/d445f5_11mujerfeliz.jpg" alt="Producto recibido por Natalia Ospina"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★☆</div>
+          <div class="autor-resena">Natalia Ospina</div>
+          <p>"Producto tal como se describe en la ficha y buena comunicación."</p>
+          <div class="ciudad-resena">Bucaramanga</div>
+        </div>
+      </article>
+
+      <article class="card-resena">
+        <div class="foto-resena"><img src="https://www.foldabox.co.uk/cdn/shop/collections/Gold-Gift-Boxes.jpg?v=1784985398" alt="Producto recibido por Julián Andrés Pardo"></div>
+        <div class="cuerpo-resena">
+          <div class="estrellas">★★★★★</div>
+          <div class="autor-resena">Julián Andrés Pardo</div>
+          <p>"Excelente servicio en Élvora, recomendado para compras de diciembre."</p>
+          <div class="ciudad-resena">Bogotá D.C.</div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Élvora</strong> — CEO <strong>Jorge Steven Garzon</strong></p>
+  </footer>
+
+</body>
+</html>

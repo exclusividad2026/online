@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/6819/6819236.png">
+  <title>Propietario e Historia — Élvora</title>
+  <style>
+    :root {
+      --blanco: #ffffff;
+      --marfil: #faf8f5;
+      --arena: #f3efe8;
+      --tinta: #1c1917;
+      --gris: #57534e;
+      --borde: #e5dfd5;
+      --vino: #991b2b;
+      --dorado: #c28e27;
+      --dorado-suave: #f7eed9;
+      --wa: #1f9d55;
+      --wa-oscuro: #167a41;
+      --radio: 14px;
+      --sombra-hd: 0 18px 42px rgba(28, 25, 23, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--marfil);
+      color: var(--tinta);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: var(--blanco);
+      border-bottom: 1px solid var(--borde);
+      padding: 18px 0;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .marca {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marca strong {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--tinta);
+    }
+
+    .nav-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-nav {
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid var(--borde);
+      color: var(--tinta);
+      background: var(--marfil);
+    }
+
+    .btn-nav:hover, .btn-nav.activo {
+      border-color: var(--vino);
+      background: var(--dorado-suave);
+      color: var(--vino);
+    }
+
+    .historia-box {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra-hd);
+      padding: 40px 32px;
+      margin: 48px 0 72px;
+    }
+
+    @media (min-width: 700px) {
+      .historia-box {
+        padding: 52px 56px;
+      }
+    }
+
+    .sello {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--dorado);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+
+    .historia-box p {
+      color: var(--gris);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .ficha-ceo {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--arena);
+      border-left: 4px solid var(--vino);
+      border-radius: 0 12px 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ficha-ceo strong {
+      font-size: 1.15rem;
+      display: block;
+    }
+
+    .ficha-ceo span {
+      font-size: 0.88rem;
+      color: var(--gris);
+    }
+
+    .btn-wa {
+      text-decoration: none;
+      background: var(--wa);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-oscuro);
+    }
+
+    footer {
+      background: var(--blanco);
+      border-top: 1px solid var(--borde);
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--gris);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="marca">
+        <svg style="width:46px; height:46px;" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="14" width="52" height="44" rx="10" fill="#991b2b" stroke="#c28e27" stroke-width="2.5"/>
+          <text x="32" y="43" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-weight="700" font-size="22">É</text>
+          <path d="M36 16 C40 4, 52 2, 59 9 L54 17 Z" fill="#991b2b" stroke="#c28e27" stroke-width="1.5"/>
+          <circle cx="60" cy="10" r="3" fill="#ffffff"/>
+        </svg>
+        <strong>Élvora</strong>
+      </a>
+
+      <nav class="nav-botones">
+        <a href="index.html" class="btn-nav">← Volver al producto</a>
+        <a href="video.html" class="btn-nav">Ver video</a>
+        <a href="resenas.html" class="btn-nav">Reseñas (10)</a>
+        <a href="propietario.html" class="btn-nav activo">Propietario</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="historia-box">
+      <div class="sello">Nuestra Historia • Mini Empresa Colombiana</div>
+      <h1>Cómo nació Élvora: detalles pensados para emocionar</h1>
+
+      <p>
+        <strong>Élvora</strong> nació en Bogotá como una mini empresa impulsada por una convicción clara: regalar o consentirse no tiene que ser complicado ni impersonal. Desde el primer día, quisimos reunir productos con presentación impecable, aromas que transmitan calma y una atención directa de persona a persona.
+      </p>
+
+      <p>
+        Comenzamos ofreciendo entregas rápidas dentro de Bogotá, cuidando cada caja y cada detalle antes de que saliera a destino. Con el paso de los meses y la recomendación de nuestros primeros clientes, fuimos creciendo para llevar nuestros productos a distintas ciudades de Colombia.
+      </p>
+
+      <p>
+        Hoy, con esta <strong>Edición Especial de Navidad</strong>, reafirmamos nuestro compromiso de construir una marca honesta y duradera, donde cada compra respalda el trabajo de un emprendimiento que avanza paso a paso con dedicación y visión a largo plazo.
+      </p>
+
+      <div class="ficha-ceo">
+        <div>
+          <strong>Jorge Steven Garzon</strong>
+          <span>Propietario y CEO — Élvora • Bogotá D.C., Colombia</span>
+        </div>
+        <a class="btn-wa" href="https://wa.link/v0l4u1" target="_blank" rel="noopener">
+          Contactar directamente
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Élvora</strong> — CEO <strong>Jorge Steven Garzon</strong></p>
+  </footer>
+
+</body>
+</html>

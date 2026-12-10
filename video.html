@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/6819/6819236.png">
+  <title>Ver Video — Élvora</title>
+  <style>
+    :root {
+      --blanco: #ffffff;
+      --marfil: #faf8f5;
+      --arena: #f3efe8;
+      --tinta: #1c1917;
+      --gris: #57534e;
+      --borde: #e5dfd5;
+      --vino: #991b2b;
+      --vino-oscuro: #6b101c;
+      --dorado: #c28e27;
+      --dorado-suave: #f7eed9;
+      --wa: #1f9d55;
+      --wa-oscuro: #167a41;
+      --radio: 14px;
+      --sombra-hd: 0 18px 42px rgba(28, 25, 23, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--marfil);
+      color: var(--tinta);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: var(--blanco);
+      border-bottom: 1px solid var(--borde);
+      padding: 18px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .marca {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marca strong {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--tinta);
+    }
+
+    .nav-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-nav {
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid var(--borde);
+      color: var(--tinta);
+      background: var(--marfil);
+    }
+
+    .btn-nav:hover, .btn-nav.activo {
+      border-color: var(--vino);
+      background: var(--dorado-suave);
+      color: var(--vino);
+    }
+
+    .seccion-video {
+      padding: 48px 0 72px;
+    }
+
+    .titulo-seccion {
+      font-family: Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 8px;
+    }
+
+    .sub-seccion {
+      color: var(--gris);
+      margin-bottom: 28px;
+    }
+
+    .contenedor-video {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra-hd);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .contenedor-video {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 40px;
+      }
+    }
+
+    .caja-reproductor {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--dorado);
+      background: #14110f;
+    }
+
+    .caja-reproductor video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      object-fit: cover;
+    }
+
+    .pie-video {
+      background: var(--arena);
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      color: var(--gris);
+      border-top: 1px solid var(--borde);
+    }
+
+    .info-video {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-video h2 {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .info-video p {
+      color: var(--gris);
+      font-size: 0.95rem;
+    }
+
+    .caja-link-video {
+      background: var(--dorado-suave);
+      border: 1px solid var(--dorado);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .caja-link-video a {
+      color: var(--vino);
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .btn-wa-comprar {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--wa);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 14px 22px;
+      border-radius: 10px;
+    }
+
+    .btn-wa-comprar:hover {
+      background: var(--wa-oscuro);
+    }
+
+    footer {
+      background: var(--blanco);
+      border-top: 1px solid var(--borde);
+      padding: 28px 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--gris);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor header-inner">
+      <a href="index.html" class="marca">
+        <svg style="width:46px; height:46px;" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="14" width="52" height="44" rx="10" fill="#991b2b" stroke="#c28e27" stroke-width="2.5"/>
+          <text x="32" y="43" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-weight="700" font-size="22">É</text>
+          <path d="M36 16 C40 4, 52 2, 59 9 L54 17 Z" fill="#991b2b" stroke="#c28e27" stroke-width="1.5"/>
+          <circle cx="60" cy="10" r="3" fill="#ffffff"/>
+        </svg>
+        <strong>Élvora</strong>
+      </a>
+
+      <nav class="nav-botones">
+        <a href="index.html" class="btn-nav">← Volver al producto</a>
+        <a href="video.html" class="btn-nav activo">Ver video</a>
+        <a href="resenas.html" class="btn-nav">Reseñas (10)</a>
+        <a href="propietario.html" class="btn-nav">Propietario</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor seccion-video">
+    <h1 class="titulo-seccion">Video del Producto</h1>
+    <p class="sub-seccion">Uso fácil y presentación real de la Edición Especial de Navidad.</p>
+
+    <div class="contenedor-video">
+      <div class="caja-reproductor">
+        <!-- REEMPLAZA ESTE src POR EL LINK DE TU VIDEO ORIGINAL CUANDO LO TENGAS -->
+        <video controls playsinline preload="metadata" poster="https://img.kwcdn.com/product/fancy/ff240656-63cc-4bf6-9fbf-6a4648c82a5a.jpg?imageView2/2/w/800/q/70/format/avif">
+          <source src="https://goods-vod.kwcdn.com/goods-video/eb69104d66b5931fa2aebd184bbd944c5b9560edgs2CV.f30.mp4" type="video/mp4">
+          Tu navegador no soporta reproducción de video HTML5.
+        </video>
+        <div class="pie-video">
+          <strong>Disfruta de una experiencia relajante.</strong>
+        </div>
+      </div>
+
+      <div class="info-video">
+        <h2>Detalles del producto</h2>
+        <p>
+          Este set de jabones artesanales con aroma a rosa combina la funcionalidad del cuidado corporal con un diseño floral realista, ideal para transformar el baño en una experiencia relajante o para entregar como un detalle sofisticado.
+        </p>
+        <p>
+          Caja de regalo con ventana transparente y cinta, fragancia delicada y duradera que promueve la relajación durante el baño, rosas realistas que se disuelven en agua tibia.
+        </p>
+
+        <!-- AQUÍ TIENES EL LINK DIRECTO PARA QUE LO REEMPLACES POR TU ENLACE ORIGINAL -->
+        <div class="caja-link-video">
+          <strong>Enlace directo al video:</strong><br>
+          <a href="https://goods-vod.kwcdn.com/goods-video/eb69104d66b5931fa2aebd184bbd944c5b9560edgs2CV.f30.mp4" target="_blank" rel="noopener">
+            Ver video en enlace externo (cambia este link por el tuyo original)
+          </a>
+        </div>
+
+        <div>
+          <a class="btn-wa-comprar" href="https://wa.link/qd38mu" target="_blank" rel="noopener">
+            Quiero conocer más del producto
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Élvora</strong> — CEO <strong>Jorge Steven Garzon</strong></p>
+  </footer>
+
+</body>
+</html>

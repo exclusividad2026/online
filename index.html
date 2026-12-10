@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/6819/6819236.png">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/6819/6819236.png">
   <title>Élvora — Producto Nuevo | Edición Navidad</title>
   <style>
     /* =====================================================================
@@ -22,7 +22,8 @@
       --dorado-suave: #f7eed9;
       --wa: #1f9d55;
       --wa-oscuro: #167a41;
-      --radio: 10px;
+      --radio: 14px;
+      --sombra-hd: 0 18px 42px rgba(28, 25, 23, 0.08);
     }
 
     * {
@@ -33,13 +34,15 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--marfil);
       color: var(--tinta);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
       padding-bottom: 84px;
     }
@@ -93,7 +96,7 @@
       border-bottom: 2px solid var(--dorado);
       overflow: hidden;
       white-space: nowrap;
-      padding: 9px 0;
+      padding: 10px 0;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -101,12 +104,12 @@
 
     .pista-texto {
       display: inline-flex;
-      gap: 40px;
+      gap: 44px;
       padding-left: 100%;
       animation: deslizar-promo 17s linear infinite;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
     }
 
     .pista-texto span {
@@ -120,17 +123,18 @@
 
     .contenedor {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 24px;
     }
 
     /* =====================================================================
-       CABECERA CON LOGO SVG DE ÉLVORA
+       CABECERA CON LOGO SVG DE ÉLVORA Y BOTONES A OTRAS PÁGINAS
        ===================================================================== */
     header {
       background: var(--blanco);
       border-bottom: 1px solid var(--borde);
+      box-shadow: 0 4px 20px rgba(28, 25, 23, 0.03);
       position: relative;
       z-index: 40;
     }
@@ -139,64 +143,67 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 15px 0;
-      gap: 14px;
+      padding: 18px 0;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .marca {
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
     .logo-marca-svg {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       flex-shrink: 0;
     }
 
     .marca-info strong {
       display: block;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.28rem;
+      font-size: 1.38rem;
       color: var(--tinta);
       line-height: 1.1;
     }
 
     .marca-info small {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.6px;
       color: var(--dorado);
       font-weight: 700;
     }
 
-    .nav-links {
-      display: none;
+    .nav-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
-    @media (min-width: 820px) {
-      .nav-links {
-        display: flex;
-        gap: 24px;
-        align-items: center;
-      }
-
-      .nav-links a {
-        text-decoration: none;
-        color: var(--gris);
-        font-size: 0.85rem;
-        font-weight: 600;
-      }
-
-      .nav-links a:hover {
-        color: var(--vino);
-      }
+    .btn-nav {
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid var(--borde);
+      color: var(--tinta);
+      background: var(--marfil);
+      transition: all 0.2s ease;
     }
 
-    /* Botón de ayuda WhatsApp con logo SVG de Élvora */
+    .btn-nav:hover,
+    .btn-nav.activo {
+      border-color: var(--vino);
+      background: var(--dorado-suave);
+      color: var(--vino);
+    }
+
     .btn-ayuda-js {
       text-decoration: none;
       display: inline-flex;
@@ -205,9 +212,9 @@
       background: var(--blanco);
       border: 1.5px solid var(--vino);
       color: var(--tinta);
-      padding: 5px 14px 5px 6px;
+      padding: 5px 15px 5px 6px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       transition: all 0.2s ease;
       white-space: nowrap;
@@ -224,21 +231,21 @@
     }
 
     /* =====================================================================
-       FICHA PRINCIPAL DEL PRODUCTO (FOTOS + COMPRA)
+       FICHA PRINCIPAL DEL PRODUCTO (ESPACIADA Y NÍTIDA)
        ===================================================================== */
     .ficha-producto {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
-      padding: 28px 0 40px;
+      gap: 36px;
+      padding: 44px 0 64px;
       align-items: start;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 920px) {
       .ficha-producto {
         grid-template-columns: 1.05fr 0.95fr;
-        gap: 44px;
-        padding: 38px 0 50px;
+        gap: 54px;
+        padding: 56px 0 76px;
       }
     }
 
@@ -253,22 +260,23 @@
       background: var(--blanco);
       border: 1px solid var(--borde);
       border-radius: var(--radio);
+      box-shadow: var(--sombra-hd);
       overflow: hidden;
     }
 
     .cinta-edicion {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 16px;
+      left: 16px;
       background: var(--vino);
       color: var(--blanco);
       border: 1px solid var(--dorado);
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 5px 11px;
-      border-radius: 5px;
+      letter-spacing: 0.9px;
+      padding: 6px 13px;
+      border-radius: 6px;
       z-index: 4;
     }
 
@@ -276,7 +284,7 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.28s ease;
     }
 
     .foto-slide img {
@@ -295,31 +303,32 @@
     .miniaturas-fila {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 16px;
     }
 
     .miniaturas-fila label {
       cursor: pointer;
       background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 7px;
-      padding: 6px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      padding: 8px;
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--gris);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      transition: all 0.2s ease;
     }
 
     .miniaturas-fila label img {
       width: 100%;
-      height: 58px;
+      height: 68px;
       object-fit: cover;
-      border-radius: 5px;
+      border-radius: 7px;
     }
 
     #f1:checked ~ .miniaturas-fila label[for="f1"],
@@ -330,35 +339,36 @@
       background: var(--dorado-suave);
     }
 
-    /* Columna de compra */
+    /* Panel de compra limpio y aireado */
     .panel-venta {
       background: var(--blanco);
       border: 1px solid var(--borde);
       border-radius: var(--radio);
-      padding: 24px;
+      box-shadow: var(--sombra-hd);
+      padding: 32px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 20px;
     }
 
     @media (min-width: 600px) {
       .panel-venta {
-        padding: 30px;
+        padding: 40px;
       }
     }
 
     .kicker-navidad {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       color: var(--dorado);
     }
 
     h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.5rem, 3.3vw, 2.05rem);
-      line-height: 1.22;
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      line-height: 1.24;
       color: var(--tinta);
     }
 
@@ -366,19 +376,19 @@
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 14px;
+      gap: 14px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--borde);
     }
 
     .precio-promo {
-      font-size: 1.85rem;
+      font-size: 2rem;
       font-weight: 700;
       color: var(--vino);
     }
 
     .precio-lista {
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: var(--gris);
       text-decoration: line-through;
     }
@@ -387,24 +397,31 @@
       background: var(--dorado-suave);
       border: 1px solid var(--dorado);
       color: var(--tinta);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 4px;
+      padding: 4px 10px;
+      border-radius: 5px;
       text-transform: uppercase;
     }
 
     .nota-envio {
       background: var(--arena);
-      border-left: 3px solid var(--vino);
-      padding: 11px 14px;
-      border-radius: 0 6px 6px 0;
-      font-size: 0.85rem;
+      border-left: 3.5px solid var(--vino);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
       color: var(--gris);
     }
 
     .nota-envio strong {
       color: var(--tinta);
+    }
+
+    .grupo-botones {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
     }
 
     .btn-wa-comprar {
@@ -414,9 +431,9 @@
       background: var(--wa);
       color: var(--blanco);
       font-weight: 700;
-      font-size: 0.96rem;
-      padding: 15px 18px;
-      border-radius: 8px;
+      font-size: 1rem;
+      padding: 16px 20px;
+      border-radius: 10px;
       transition: background 0.2s ease;
     }
 
@@ -424,213 +441,107 @@
       background: var(--wa-oscuro);
     }
 
+    .fila-dos-botones {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .fila-dos-botones {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     .btn-wa-secundario {
       display: block;
       text-align: center;
       text-decoration: none;
       background: var(--blanco);
-      border: 1px solid var(--dorado);
+      border: 1.5px solid var(--dorado);
       color: var(--tinta);
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 12px 16px;
-      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 13px 16px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
     }
 
     .btn-wa-secundario:hover {
       background: var(--dorado-suave);
     }
 
-    /* Tarjeta de propietario legible con logo Élvora */
+    .btn-pagina-vino {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--vino);
+      color: var(--blanco);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 13px 16px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-pagina-vino:hover {
+      background: var(--vino-oscuro);
+    }
+
+    /* Tarjeta enlace a Propietario */
     .tarjeta-propietario {
+      text-decoration: none;
       background: var(--marfil);
-      border: 1px solid var(--dorado);
-      border-radius: 8px;
-      padding: 12px 14px;
+      border: 1.5px solid var(--dorado);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+      transition: background 0.2s ease;
+    }
+
+    .tarjeta-propietario:hover {
+      background: var(--dorado-suave);
+    }
+
+    .prop-izq {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-top: 2px;
     }
 
     .tarjeta-propietario small {
       display: block;
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       color: var(--dorado);
       font-weight: 700;
     }
 
     .tarjeta-propietario strong {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--tinta);
     }
 
-    /* =====================================================================
-       SECCIÓN DE VIDEO DEL PRODUCTO
-       ===================================================================== */
-    .seccion-bloque {
-      margin-bottom: 44px;
-    }
-
-    .titulo-seccion {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.35rem, 3vw, 1.8rem);
-      color: var(--tinta);
-      margin-bottom: 6px;
-    }
-
-    .sub-seccion {
-      font-size: 0.9rem;
-      color: var(--gris);
-      margin-bottom: 20px;
-    }
-
-    .contenedor-video {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: var(--radio);
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      align-items: center;
-    }
-
-    @media (min-width: 820px) {
-      .contenedor-video {
-        grid-template-columns: 1.15fr 0.85fr;
-        padding: 28px;
-      }
-    }
-
-    .caja-reproductor {
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1.5px solid var(--dorado);
-      background: #14110f;
-    }
-
-    .caja-reproductor video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: block;
-      object-fit: cover;
-    }
-
-    .pie-video {
-      background: var(--arena);
-      padding: 10px 14px;
-      font-size: 0.78rem;
-      color: var(--gris);
-      border-top: 1px solid var(--borde);
-    }
-
-    .info-video {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .info-video h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.25rem;
-      color: var(--tinta);
-    }
-
-    .info-video p {
-      font-size: 0.9rem;
-      color: var(--gris);
-    }
-
-    /* =====================================================================
-       10 RESEÑAS DE CLIENTES (CON FOTO DEL PRODUCTO Y 4 A 5 ESTRELLAS)
-       ===================================================================== */
-    .grid-resenas {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .grid-resenas {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 980px) {
-      .grid-resenas {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    .card-resena {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: var(--radio);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .foto-resena {
-      height: 122px;
-      background: var(--arena);
-      border-bottom: 1px solid var(--borde);
-      overflow: hidden;
-    }
-
-    .foto-resena img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cuerpo-resena {
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .estrellas {
-      color: var(--dorado);
-      font-size: 0.88rem;
-      letter-spacing: 1px;
-    }
-
-    .autor-resena {
-      font-size: 0.85rem;
+    .flecha-prop {
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--tinta);
-    }
-
-    .cuerpo-resena p {
-      font-size: 0.8rem;
-      color: var(--gris);
-    }
-
-    .ciudad-resena {
-      margin-top: auto;
-      padding-top: 6px;
-      border-top: 1px solid var(--borde);
-      font-size: 0.72rem;
-      color: var(--gris);
-      font-weight: 600;
+      color: var(--vino);
     }
 
     /* =====================================================================
-       PIE DE PÁGINA FORMAL CON PROPIETARIO Y BARRA MÓVIL
+       PIE DE PÁGINA FORMAL
        ===================================================================== */
     footer {
       background: var(--blanco);
       border-top: 1px solid var(--borde);
-      padding: 28px 18px;
+      padding: 32px 18px;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--gris);
     }
 
@@ -708,18 +619,15 @@
     </div>
   </div>
 
-  <!-- Cabecera formal con logo SVG de Élvora -->
+  <!-- Cabecera formal con logo SVG de Élvora y botones hacia cada página -->
   <header>
     <div class="contenedor header-inner">
-      <a href="#" class="marca">
-        <!-- Logo emblema Élvora con gorrito navideño -->
+      <a href="index.html" class="marca">
         <svg class="logo-marca-svg" viewBox="0 0 64 64" role="img" aria-label="Logo de Élvora">
           <rect x="6" y="14" width="52" height="44" rx="10" fill="#991b2b" stroke="#c28e27" stroke-width="2.5"/>
           <rect x="10" y="18" width="44" height="36" rx="7" fill="none" stroke="#f6d992" stroke-width="1" stroke-dasharray="3 2"/>
-          <!-- Emblema É estilizada con detalle floral -->
           <text x="32" y="43" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-weight="700" font-size="22">É</text>
           <path d="M25 47 Q32 50 39 47" fill="none" stroke="#f6d992" stroke-width="1.3" stroke-linecap="round"/>
-          <!-- Gorrito navideño en la esquina superior derecha -->
           <path d="M36 16 C40 4, 52 2, 59 9 L54 17 Z" fill="#991b2b" stroke="#c28e27" stroke-width="1.5"/>
           <rect x="35" y="14" width="21" height="4.5" rx="2" fill="#ffffff" stroke="#c28e27" stroke-width="1"/>
           <circle cx="60" cy="10" r="3" fill="#ffffff" stroke="#c28e27" stroke-width="1"/>
@@ -730,17 +638,16 @@
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Secciones">
-        <a href="#producto">Producto</a>
-        <a href="#video-producto">Video</a>
-        <a href="#resenas">Reseñas (10)</a>
-        <a href="#propietario">Propietario</a>
+      <!-- Cada botón abre su propia página -->
+      <nav class="nav-botones" aria-label="Páginas del sitio">
+        <a href="index.html" class="btn-nav activo">Producto</a>
+        <a href="video.html" class="btn-nav">Ver video</a>
+        <a href="resenas.html" class="btn-nav">Reseñas (10)</a>
+        <a href="propietario.html" class="btn-nav">Propietario</a>
       </nav>
 
-      <!-- Botón WhatsApp de ayuda con logo SVG de Élvora -->
-      <a class="btn-ayuda-js"
-         href="https://wa.link/v0l4u1"
-         target="_blank" rel="noopener">
+      <!-- Botón WhatsApp de ayuda -->
+      <a class="btn-ayuda-js" href="https://wa.link/v0l4u1" target="_blank" rel="noopener">
         <svg class="logo-btn-svg" viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="26" r="17" fill="#991b2b" stroke="#c28e27" stroke-width="2"/>
           <text x="24" y="32" text-anchor="middle" fill="#f6d992" font-family="Georgia, serif" font-weight="700" font-size="16">É</text>
@@ -756,7 +663,6 @@
   <main class="contenedor">
     <!-- Ficha principal del producto -->
     <section class="ficha-producto" id="producto">
-      <!-- Galería de imágenes del producto (reemplaza las URLs por las tuyas) -->
       <div class="galeria-box">
         <input type="radio" name="galeria" id="f1" checked>
         <input type="radio" name="galeria" id="f2">
@@ -765,17 +671,14 @@
         <div class="marco-principal">
           <span class="cinta-edicion">🎅 Navidad 2026 • 20%</span>
 
-          <!-- Cambia este src por la URL de tu foto principal -->
           <div class="foto-slide fs-1">
             <img src="https://img.kwcdn.com/product/fancy/f50682bf-91a0-4538-9346-c4bcae81de1c.jpg?imageView2/2/w/800/q/70/format/avif" alt="Cajas doradas de regalo navideño">
           </div>
 
-          <!-- Cambia este src por la URL de tu segunda foto -->
           <div class="foto-slide fs-2">
             <img src="https://img.kwcdn.com/product/fancy/6700d81f-5f5e-4b14-8285-88053de93107.jpg?imageView2/2/w/800/q/70/format/avif" alt="Decoración navideña con velas cálidas">
           </div>
 
-          <!-- Cambia este src por la URL de tu tercera foto -->
           <div class="foto-slide fs-3">
             <img src="https://img.kwcdn.com/product/fancy/eea7b16f-4381-4cde-92c8-74f50b5eb43c.jpg?imageView2/2/w/800/q/70/format/avif" alt="Ambientación elegante navideña">
           </div>
@@ -797,7 +700,7 @@
         </div>
       </div>
 
-      <!-- Panel de compra y datos del propietario -->
+      <!-- Panel de compra y botones a otras páginas -->
       <div class="panel-venta">
         <span class="kicker-navidad">🎄 Élvora • Temporada Navideña</span>
         <h1>Edición Especial de Navidad — 9 unidades Jabón de baño con aroma floral Pétalos de rosa</h1>
@@ -808,7 +711,7 @@
           <span class="etiqueta-descuento">20% de descuento</span>
         </div>
 
-        <p style="font-size: 0.92rem; color: var(--gris);">
+        <p style="font-size: 0.95rem; color: var(--gris);">
           Producto seleccionado para la temporada navideña 2026. Aprovecha el <strong>20% de descuento</strong> al realizar tu compra directa por WhatsApp.
         </p>
 
@@ -816,198 +719,57 @@
           <strong>Entregas y envíos:</strong> Domicilio sin costo adicional en Bogotá. Para envíos a nivel nacional, el valor adicional se informa por WhatsApp según la ciudad de destino.
         </div>
 
-        <a class="btn-wa-comprar"
-           href="https://wa.link/irj2h5"
-           target="_blank" rel="noopener">
-          Comprar Ahora
-        </a>
+        <div class="grupo-botones">
+          <a class="btn-wa-comprar" href="https://wa.link/irj2h5" target="_blank" rel="noopener">
+            Comprar Ahora
+          </a>
 
-        <a class="btn-wa-secundario"
-           href="https://wa.link/vgzjz9"
-           target="_blank" rel="noopener">
-          Solicitar envío nacional
-        </a>
-
-        <!-- Nombre completo del propietario visible y legible con logo Élvora -->
-        <div class="tarjeta-propietario" id="propietario">
-          <svg class="logo-marca-svg" style="width:42px; height:42px;" viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="6" y="14" width="52" height="44" rx="10" fill="#991b2b" stroke="#c28e27" stroke-width="2.5"/>
-            <text x="32" y="43" text-anchor="middle" fill="#f6d992" font-family="Georgia, serif" font-weight="700" font-size="22">É</text>
-            <path d="M25 47 Q32 50 39 47" fill="none" stroke="#f6d992" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M36 16 C40 4, 52 2, 59 9 L54 17 Z" fill="#991b2b" stroke="#c28e27" stroke-width="1.5"/>
-            <circle cx="60" cy="10" r="3" fill="#ffffff"/>
-          </svg>
-          <div>
-            <small>Atención Oficial • Élvora</small>
-            <strong>Jorge Steven Garzon</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección de video donde se vea el producto -->
-    <section class="seccion-bloque" id="video-producto">
-      <h2 class="titulo-seccion">Video del Producto</h2>
-      <p class="sub-seccion">Uso fácil</p>
-
-      <div class="contenedor-video">
-        <div class="caja-reproductor">
-          <!-- Reemplaza el src del <source> por la URL de tu video real -->
-          <video controls playsinline preload="metadata" poster="https://img.kwcdn.com/product/fancy/ff240656-63cc-4bf6-9fbf-6a4648c82a5a.jpg?imageView2/2/w/800/q/70/format/avif">
-            <source src="https://goods-vod.kwcdn.com/goods-video/eb69104d66b5931fa2aebd184bbd944c5b9560edgs2CV.f30.mp4" type="video/mp4">
-            Tu navegador no soporta reproducción de video HTML5.
-          </video>
-          <div class="pie-video">
-            <strong>Disfruta de una experiencia relajante</strong>.
-          </div>
-        </div>
-
-        <div class="info-video">
-          <h3>Detalles del producto</h3>
-          <p>
-            Este set de jabones artesanales con aroma a rosa combina la funcionalidad del cuidado corporal con un diseño floral realista, ideal para transformar el baño en una experiencia relajante o para entregar como un detalle sofisticado.
-          </p>
-          <p>
-            Caja de regalo con ventana transparente y cinta, fragancia delicada y duradera que promueve la relajación durante el baño, rosas realistas que se disuelven en agua tibia, aportando un toque visual creativo. Basado en las valoraciones de los usuarios.
-          </p>
-          <div>
-            <a class="btn-wa-comprar" style="display: inline-block; padding: 12px 20px;"
-               href="https://wa.link/qd38mu"
-               target="_blank" rel="noopener">
-              Quiero conocer más del producto
+          <div class="fila-dos-botones">
+            <a class="btn-wa-secundario" href="https://wa.link/vgzjz9" target="_blank" rel="noopener">
+              Solicitar envío nacional
+            </a>
+            <a class="btn-pagina-vino" href="video.html">
+              ▶ Ver video
             </a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 10 Reseñas en la parte de abajo con foto del producto y estrellas entre 4 y 5 -->
-    <section class="seccion-bloque" id="resenas">
-      <h2 class="titulo-seccion">Reseñas de Clientes</h2>
-      <p class="sub-seccion">Experiencias verificadas con fotografía del producto y calificación entre 4 y 5 estrellas.</p>
-
-      <div class="grid-resenas">
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://rewimg.kwcdn.com/review-image/21ae960de4/8505ac94-cbb7-42f1-8c26-d946cd950073.jpeg?imageMogr2/auto-orient%7CimageView2/2/w/236/q/70/format/avif" alt="Producto recibido por Camila Restrepo"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <div class="autor-resena">Camila Restrepo</div>
-            <p>"Aplicaron el 20% de descuento y el domicilio en Bogotá fue gratis y puntual."</p>
-            <div class="ciudad-resena">Bogotá D.C.</div>
+        <!-- Botón tarjeta hacia la página Propietario -->
+        <a class="tarjeta-propietario" href="propietario.html">
+          <div class="prop-izq">
+            <svg class="logo-marca-svg" style="width:42px; height:42px;" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="6" y="14" width="52" height="44" rx="10" fill="#991b2b" stroke="#c28e27" stroke-width="2.5"/>
+              <text x="32" y="43" text-anchor="middle" fill="#f6d992" font-family="Georgia, serif" font-weight="700" font-size="22">É</text>
+              <path d="M25 47 Q32 50 39 47" fill="none" stroke="#f6d992" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M36 16 C40 4, 52 2, 59 9 L54 17 Z" fill="#991b2b" stroke="#c28e27" stroke-width="1.5"/>
+              <circle cx="60" cy="10" r="3" fill="#ffffff"/>
+            </svg>
+            <div>
+              <small>Propietario • Historia de Élvora</small>
+              <strong>Jorge Steven Garzon</strong>
+            </div>
           </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://rewimg.kwcdn.com/review-image/212a0cb488/30fc52c0-8523-481d-bb7a-ca3665919282.jpeg?imageMogr2/auto-orient%7CimageView2/2/w/236/q/70/format/avif" alt="Producto recibido por Andrés Felipe Mora"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <div class="autor-resena">Andrés Felipe Mora</div>
-            <p>"Excelente presentación, listo para entregar como regalo."</p>
-            <div class="ciudad-resena">Bogotá D.C.</div>
-          </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://img.kwcdn.com/product/fancy/7f668da1-1255-49dc-b382-34e990342977.jpg?imageView2/2/w/800/q/70/format/avif" alt="Producto recibido por Valentina Gómez"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="4 de 5 estrellas">★★★★☆</div>
-            <div class="autor-resena">Valentina Gómez</div>
-            <p>"Muy buena calidad de acabados. El envío a Medellín llegó bien embalado."</p>
-            <div class="ciudad-resena">Medellín</div>
-          </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY3SwAn-RAPLmFpC1zRs8f8FQzHTRiUZhUO2KWWvK-Ug&s=10" alt="Producto recibido por Sebastián Torres"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <div class="autor-resena">Sebastián Torres</div>
-            <p>"Atención directa y clara por WhatsApp desde el primer mensaje."</p>
-            <div class="ciudad-resena">Bogotá D.C.</div>
-          </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj8nrERkPE4O6UNesUSKkphk-aXtv9cgXF9MZ1okW7uA&s=10" alt="Producto recibido por Laura Patricia Díaz"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <div class="autor-resena">Laura Patricia Díaz</div>
-            <p>"Superó mis expectativas, los tonos dorados y rojos lucen muy sobrios."</p>
-            <div class="ciudad-resena">Cali</div>
-          </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVsnfNWr7-BCpGh1w9HQLPPXL6wr3HeUeopiOMqbG_7Q&s" alt="Producto recibido por Carlos Eduardo Ruiz"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="4 de 5 estrellas">★★★★☆</div>
-            <div class="autor-resena">Carlos Eduardo Ruiz</div>
-            <p>"Buen precio con el 20% de promoción y entrega sin contratiempos."</p>
-            <div class="ciudad-resena">Bogotá D.C.</div>
-          </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://www.foldabox.co.uk/cdn/shop/collections/Gold-Gift-Boxes.jpg?v=1784985398" alt="Producto recibido por Daniela Herrera"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <div class="autor-resena">Daniela Herrera</div>
-            <p>"Pedí dos unidades para obsequio familiar y llegaron impecables."</p>
-            <div class="ciudad-resena">Bogotá D.C.</div>
-          </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7jyKrx1gc9nCc9XlUTBziE0Pg3k_YmU8wSr3p8KLU8A&s=10" alt="Producto recibido por Mateo Castillo"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <div class="autor-resena">Mateo Castillo</div>
-            <p>"Cumplieron con el envío nacional y me confirmaron el valor antes de pagar."</p>
-            <div class="ciudad-resena">Barranquilla</div>
-          </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://imagenes.catholic.net/imagenes_db/d445f5_11mujerfeliz.jpg" alt="Producto recibido por Natalia Ospina"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="4 de 5 estrellas">★★★★☆</div>
-            <div class="autor-resena">Natalia Ospina</div>
-            <p>"Producto tal como se describe en la ficha y buena comunicación."</p>
-            <div class="ciudad-resena">Bucaramanga</div>
-          </div>
-        </article>
-
-        <article class="card-resena">
-          <div class="foto-resena"><img src="https://www.foldabox.co.uk/cdn/shop/collections/Gold-Gift-Boxes.jpg?v=1784985398" alt="Producto recibido por Julián Andrés Pardo"></div>
-          <div class="cuerpo-resena">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <div class="autor-resena">Julián Andrés Pardo</div>
-            <p>"Excelente servicio en Élvora, recomendado para compras de diciembre."</p>
-            <div class="ciudad-resena">Bogotá D.C.</div>
-          </div>
-        </article>
+          <span class="flecha-prop">Conocer →</span>
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- Pie de página formal con el nombre completo del dueño -->
   <footer>
     <p>
       <strong>Élvora</strong> — CEO <strong>Jorge Steven Garzon</strong>
     </p>
-    <p style="margin-top: 4px; font-size: 0.78rem;">
+    <p style="margin-top: 6px; font-size: 0.8rem;">
       Domicilio gratis en Bogotá • Envíos nacionales
     </p>
   </footer>
 
-  <!-- Barra fija inferior en celular -->
   <div class="barra-fija-movil">
     <div>
       <small>20% Off • Bogotá Gratis</small>
       <strong>$60.000 COP</strong>
     </div>
-    <a href="https://wa.link/irj2h5"
-       target="_blank" rel="noopener">
+    <a href="https://wa.link/irj2h5" target="_blank" rel="noopener">
       Comprar
     </a>
   </div>
